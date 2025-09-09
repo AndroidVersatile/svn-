@@ -554,15 +554,21 @@ class BankDetailModel {
 
 class BalanceModel {
   final double balance;
+  final double swallet;
 
-  BalanceModel({required this.balance});
+  BalanceModel({
+    required this.balance,
+    required this.swallet,
+  });
 
   factory BalanceModel.fromJson(Map<String, dynamic> json) {
     return BalanceModel(
       balance: (json['Balance'] as num).toDouble(),
+      swallet: (json['SWallet'] as num).toDouble(),
     );
   }
 }
+
 class TransactionStatusModel {
   final String? id;
   final String rechargeNo;
@@ -638,6 +644,8 @@ class RechargeResponse {
   final String message;
   final String liveTrnId;
   final double cashback;
+  final double eWalletCashBack;
+  final double sWalletCashBack;
 
   RechargeResponse({
     required this.transactionId,
@@ -647,6 +655,8 @@ class RechargeResponse {
     required this.message,
     required this.liveTrnId,
     required this.cashback,
+    required this.eWalletCashBack,
+    required this.sWalletCashBack,
   });
 
   factory RechargeResponse.fromJson(Map<String, dynamic> json) {
@@ -658,6 +668,81 @@ class RechargeResponse {
       message: json['message'] ?? '',
       liveTrnId: json['LivetrnId'] ?? '',
       cashback: double.tryParse(json['CashBack']?.toString() ?? '0') ?? 0.0,
+      eWalletCashBack: double.tryParse(json['EWalletCashBack']?.toString() ?? '0') ?? 0.0,
+      sWalletCashBack: double.tryParse(json['SWalletCashBack']?.toString() ?? '0') ?? 0.0,
+    );
+  }
+}
+
+
+
+class RechargePlanModel {
+  final int rs;
+  final String desc;
+  final int? validity;
+  final String lastUpdate;
+  final double? data;
+  final double? talktime;
+  final String type; // Added to store the plan category
+
+  const RechargePlanModel({
+    required this.rs,
+    required this.desc,
+    this.validity,
+    required this.lastUpdate,
+    this.data,
+    this.talktime,
+    required this.type,
+  });
+
+  factory RechargePlanModel.fromJson(Map<String, dynamic> json, String type) {
+    return RechargePlanModel(
+      rs: json["rs"] as int,
+      desc: json["desc"] as String,
+      validity: json["validity"] as int?,
+      lastUpdate: json["last_update"] as String,
+      data: (json["data"] as num?)?.toDouble(),
+      talktime: (json["talktime"] as num?)?.toDouble(),
+      type: type, // Pass the category as the type
+    );
+  }
+}
+
+
+class RechargeResponses {
+  final int status;
+  final bool success;
+  final String message;
+  final List<RechargePlanModel> allPlans;
+
+  const RechargeResponses({
+    required this.status,
+    required this.success,
+    required this.message,
+    required this.allPlans,
+  });
+
+  factory RechargeResponses.fromJson(Map<String, dynamic> json) {
+    final Map<String, dynamic> plansData = json['data']['plans'];
+    final List<RechargePlanModel> plans = [];
+
+    // Loop through each category (e.g., 'Popular', 'Top Up')
+    plansData.forEach((category, planList) {
+      if (planList is List) {
+        // Loop through the list of plans in each category
+        for (var planJson in planList) {
+          if (planJson is Map<String, dynamic>) {
+            plans.add(RechargePlanModel.fromJson(planJson, category));
+          }
+        }
+      }
+    });
+
+    return RechargeResponses(
+      status: json['status'] as int,
+      success: json['success'] as bool,
+      message: json['message'] as String,
+      allPlans: plans,
     );
   }
 }

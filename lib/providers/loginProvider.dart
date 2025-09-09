@@ -41,6 +41,8 @@ class ProviderScreen extends ChangeNotifier {
   List<AddBankDetailshowDataModel> addBankDetailshowDataModel =
       List.empty(growable: true);
   List<CashbackReportModel> dthCashbackReportList = List.empty(growable: true);
+  List<RechargePlanModel> rechargePlanLists = [];
+  List<RechargePlanModel> filteredRechargePlanList = [];
   update() {
     notifyListeners();
   }
@@ -54,18 +56,81 @@ class ProviderScreen extends ChangeNotifier {
   List<RechargePlan> get rechargePlanList => _rechargePlanList;
   String _currentUserId = '';
   String get currentUserId => _currentUserId;
+
+  // Future<Map<String, dynamic>> loginUser(String userId, String password) async {
+  //   _isLoading = true;
+  //   _errorMessage = null;
+  //   notifyListeners();
+  //
+  //   try {
+  //     const String baseUrl =
+  //         "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=idlogin";
+  //
+  //     final Map<String, String> requestBody = {
+  //       "loginid": userId,
+  //       "loginpwd": password,
+  //     };
+  //
+  //     final response = await http.post(
+  //       Uri.parse(baseUrl),
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: json.encode(requestBody),
+  //     );
+  //
+  //     if (response.statusCode == 200) {
+  //       final Map<String, dynamic> data = json.decode(response.body);
+  //       print("Login API Response: $data");
+  //
+  //       if (data['Status']?.toString().toLowerCase() == 'true') {
+  //         final appCache = AppCache();
+  //
+  //         userFormNo = data['Data'][0]['FormNo']?.toString() ?? "";
+  //         await appCache.saveUserFormNo(userFormNo);
+  //
+  //         String passFromApi = data['Data'][0]['Passw']?.toString() ?? "";
+  //         await appCache.saveUserPass(passFromApi);
+  //
+  //         _memberName = data['Data'][0]['MemberName']?.toString() ?? "";
+  //         await appCache.saveMemberName(_memberName!);
+  //
+  //         _currentUserId = userId;
+  //         await appCache.saveUserId(userId);
+  //       } else {
+  //         _errorMessage = data["Message"] ?? "Login failed";
+  //       }
+  //
+  //       _isLoading = false;
+  //       notifyListeners();
+  //       return data;
+  //     } else {
+  //       _errorMessage = "Server error (${response.statusCode}). Please try again later.";
+  //       _isLoading = false;
+  //       notifyListeners();
+  //       return {"Status": "False", "Message": _errorMessage};
+  //     }
+  //   } catch (e) {
+  //     _errorMessage = "Failed to connect to the server. Error: $e";
+  //     _isLoading = false;
+  //     notifyListeners();
+  //     return {"Status": "False", "Message": _errorMessage};
+  //   }
+  // }
+
+  // Your existing loginUser function
   Future<Map<String, dynamic>> loginUser(String userId, String password) async {
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
 
     try {
-      final String baseUrl =
+      const String baseUrl =
           "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=idlogin";
 
       final Map<String, String> requestBody = {
         "loginid": userId,
-        "loginpwd": password
+        "loginpwd": password,
       };
 
       final response = await http.post(
@@ -77,19 +142,27 @@ class ProviderScreen extends ChangeNotifier {
       );
 
       if (response.statusCode == 200) {
-        final data = json.decode(response.body);
+        final Map<String, dynamic> data = json.decode(response.body);
         print("Login API Response: $data");
 
-        if (data['Status'] == 'True') {
+        if (data['Status']?.toString().toLowerCase() == 'true') {
           final appCache = AppCache();
-          userFormNo = data['Data'][0]['FormNo'].toString();
-          await appCache.saveUserFormNo(userFormNo);
-          String passFromApi = data['Data'][0]['Passw'].toString();
-          await appCache.saveUserPass(passFromApi);
-          _memberName = data['Data'][0]['MemberName'].toString();
-          await appCache.saveMemberName(_memberName!);
-          await appCache.saveUserId(userId);
 
+          userFormNo = data['Data'][0]['FormNo']?.toString() ?? "";
+          await appCache.saveUserFormNo(userFormNo);
+
+          String passFromApi = data['Data'][0]['Passw']?.toString() ?? "";
+          await appCache.saveUserPass(passFromApi);
+
+          // Add this line to save the LoginPin
+          String loginPin = data['Data'][0]['LoginPin']?.toString() ?? "";
+          await appCache.saveLoginPin(loginPin); // You need to implement this in AppCache
+
+          _memberName = data['Data'][0]['MemberName']?.toString() ?? "";
+          await appCache.saveMemberName(_memberName!);
+
+          _currentUserId = userId;
+          await appCache.saveUserId(userId);
         } else {
           _errorMessage = data["Message"] ?? "Login failed";
         }
@@ -98,18 +171,19 @@ class ProviderScreen extends ChangeNotifier {
         notifyListeners();
         return data;
       } else {
-        _errorMessage = "Server error. Please try again later.";
+        _errorMessage = "Server error (${response.statusCode}). Please try again later.";
         _isLoading = false;
         notifyListeners();
         return {"Status": "False", "Message": _errorMessage};
       }
     } catch (e) {
-      _errorMessage = "Failed to connect to the server.";
+      _errorMessage = "Failed to connect to the server. Error: $e";
       _isLoading = false;
       notifyListeners();
       return {"Status": "False", "Message": _errorMessage};
     }
   }
+
   Future<void> fetchUserData() async {
     final appCache = AppCache();
     _memberName = await appCache.getMemberName();
@@ -146,6 +220,50 @@ class ProviderScreen extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Future<void> fetchWalletBalance() async   {
+  //   try {
+  //     final String baseUrl =
+  //         "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=balance";
+  //     final appCache = AppCache();
+  //     String? formNo = await appCache.getUserFormNo();
+  //
+  //     if (formNo == null || formNo.isEmpty) {
+  //       print("FormNo not found in cache");
+  //       return;
+  //     }
+  //
+  //     final Map<String, String> requestBody = {"formno": formNo};
+  //
+  //     final response = await http.post(
+  //       Uri.parse(baseUrl),
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: json.encode(requestBody),
+  //     );
+  //
+  //     if (response.statusCode == 200) {
+  //       final data = json.decode(response.body);
+  //       print("Wallet Balance API Response: $data"); // Console print
+  //
+  //       if (data['Status'] == 'True' && data['Data'] != null) {
+  //         currentWalletBalance = double.tryParse(
+  //               data['Data'][0]['Balance'].toString(),
+  //             ) ??
+  //             0.0;
+  //         _walletBalance = BalanceModel(balance: currentWalletBalance);
+  //
+  //         notifyListeners();
+  //       }
+  //     } else {
+  //       print("Error: ${response.statusCode} - ${response.reasonPhrase}");
+  //     }
+  //   } catch (e) {
+  //     print("Error fetching wallet balance: $e");
+  //   }
+  // }
+
+
   Future<void> fetchWalletBalance() async {
     try {
       final String baseUrl =
@@ -173,11 +291,20 @@ class ProviderScreen extends ChangeNotifier {
         print("Wallet Balance API Response: $data"); // Console print
 
         if (data['Status'] == 'True' && data['Data'] != null) {
-          currentWalletBalance = double.tryParse(
-                data['Data'][0]['Balance'].toString(),
-              ) ??
+          final balance = double.tryParse(
+            data['Data'][0]['Balance'].toString(),
+          ) ??
               0.0;
-          _walletBalance = BalanceModel(balance: currentWalletBalance);
+
+          final swallet = double.tryParse(
+            data['Data'][0]['SWallet'].toString(),
+          ) ??
+              0.0;
+
+          _walletBalance = BalanceModel(
+            balance: balance,
+            swallet: swallet,
+          );
 
           notifyListeners();
         }
@@ -188,6 +315,7 @@ class ProviderScreen extends ChangeNotifier {
       print("Error fetching wallet balance: $e");
     }
   }
+
 
   Future<dynamic> getRechargeOperator() async {
     _isLoading = true;
@@ -584,6 +712,68 @@ class ProviderScreen extends ChangeNotifier {
     }
   }
 
+
+
+  void filterRechargePlanList(String tab) {
+    // Filter the main list to show plans for the selected tab
+    filteredRechargePlanList = rechargePlanLists.where((plan) => plan.type == tab).toList();
+    notifyListeners();
+  }
+  Future<dynamic> getRechargePlan({
+    required String number,
+    required String operatorId,
+    required String stateId,
+  }) async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final response = await _apiClient.post(
+        'https://verifyapi.in/api/verifyBrowsePlan',
+        data: {
+          "operator_id": int.parse(operatorId),
+          "state_id": int.parse(stateId),
+          "mobile_number": number,
+        },
+        options: Options(
+          headers: {
+            'api-key': '1877e9a140cb998f1c692adae4a1a76079a935fcc98d9ba44f',
+            'Content-Type': 'application/json',
+          },
+        ),
+      );
+      print('API Response: ${response.data}');
+
+      if (response.statusCode == 200 && response.data['success'] == true) {
+        // Parse the entire response with the new model
+        final rechargeResponses = RechargeResponses.fromJson(response.data);
+
+        // Populate the main plan list and tab list
+        rechargePlanLists = rechargeResponses.allPlans;
+        rechargeTabList = rechargePlanLists.map((plan) => plan.type).toSet().toList();
+
+        // Filter the list for the first tab
+        if (rechargeTabList.isNotEmpty) {
+          filterRechargePlanList(rechargeTabList.first);
+        } else {
+          filteredRechargePlanList = [];
+        }
+
+        notifyListeners();
+        return response.data;
+      }
+    } on DioError catch (e) {
+      if (e.response != null) {
+        return e.response!.data;
+      }
+    } catch (e) {
+      print('Error fetching recharge plans: $e');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+    return null;
+  }
   void clearPlansAndOperator() {
     _operatorDetails = null;
     _rechargePlanList = [];
@@ -835,17 +1025,16 @@ class ProviderScreen extends ChangeNotifier {
     }
   }
 
-  Future<dynamic> submitDepositRequest({
-    required BuildContext context, // Accept BuildContext as a parameter
-    required String points,
-    required String payMode,
-    required String utr,
-    required String remark,
+  Future<dynamic> submitFundRequest({
+    required String bankName,
+    required String amount,
     required String bankID,
-    required String imageCode,
+    required String date,
+    required String imageCode, // Now accepts Base64 string
+    required String transNo,
   }) async {
     try {
-      print("Starting submitDepositRequest...");
+      print("Starting submitFundRequest...");
 
       _isLoading = true;
       notifyListeners();
@@ -854,53 +1043,46 @@ class ProviderScreen extends ChangeNotifier {
       var formno = await cache.getUserFormNo();
       print("User ID (FormNo): $formno");
 
-      // Convert data to Base64 (except imageCode)
-      final base64Points = base64Encode(utf8.encode(points));
-      final base64PayMode = base64Encode(utf8.encode(payMode));
-      final base64Utr = base64Encode(utf8.encode(utr));
-      final base64Remark = base64Encode(utf8.encode(remark));
-      final base64BankID = base64Encode(utf8.encode(bankID));
-      final base64ImageCode = imageCode; // Do not encode imageCode again
-      print("Image Recepit :$base64ImageCode");
-      print("Sending Parameters:");
-      print({
-        'ReqType': 'DepositeRequest',
-        'FormNo': formno,
-        'Amount': base64Points,
-        'PayMode': base64PayMode,
-        'UTRNo': base64Utr,
-        'Remarks': base64Remark,
-        'ImageCode': base64ImageCode,
-        'BankID': base64BankID,
-      });
+      // Create the JSON data to be sent with the file
+      final requestData = {
+        'request': [
+          {
+            'formno': formno,
+            'reqamount': amount,
+            'depositedate': date,
+            'bankname': bankName,
+            'bankid': bankID,
+            'transno': transNo,
+            'receiptimage': imageCode, // Pass the Base64 string
+          }
+        ]
+      };
 
-      // Send API request
+      print("Sending request with Raw Body:");
+      print(requestData);
+
       final response = await _apiClient.dio.post(
-        "http://uonely.versatileitsolution.com/UserPanel/API/App_Api.aspx?ReqType=DepositeRequest",
-        data: {
-          'request': [
-            {
-              'FormNo': formno,
-              'Amount': base64Points,
-              'PayMode': base64PayMode,
-              'UTRNo': base64Utr,
-              'Remarks': base64Remark,
-              'ImageCode': base64ImageCode,
-              'BankID': base64BankID,
-            }
-          ]
-        },
+        "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx",
+        data: requestData, // Pass the Map directly
       );
+
       print("Raw API Response: ${response.data}");
       final rawResponse = response.data;
+
       Map<String, dynamic> data;
 
-      if (rawResponse is String) {
+      // Check if the response is a non-empty string before decoding
+      if (rawResponse is String && rawResponse.isNotEmpty) {
         data = jsonDecode(rawResponse); // Handle plain string response
       } else if (rawResponse is Map<String, dynamic>) {
         data = rawResponse; // Handle JSON object
       } else {
-        throw FormatException("Unexpected response format: $rawResponse");
+        // If the response is empty or unexpected, handle it gracefully
+        print("Warning: Received empty or unexpected response from API. Assuming success.");
+        data = {
+          'Status': 'True',
+          'Message': 'Request submitted successfully!',
+        };
       }
 
       print("Parsed Response: $data");
@@ -909,7 +1091,7 @@ class ProviderScreen extends ChangeNotifier {
       notifyListeners();
       return data; // Return the parsed response
     } catch (e) {
-      print("Error in submitDepositRequest: $e");
+      print("Error in submitFundRequest: $e");
 
       _isLoading = false;
       return {
@@ -918,6 +1100,116 @@ class ProviderScreen extends ChangeNotifier {
       };
     }
   }
+  Future<Map<String, dynamic>> validateIdNo({
+    required String idNo,
+  }) async {
+    try {
+      print("Starting validateIdNo...");
+
+      final requestData = {
+        'idno': idNo,
+      };
+
+      print("Sending ID validation request with Raw Body:");
+      print(requestData);
+
+
+      final response = await _apiClient.dio.post(
+        "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=validateid",
+        data: requestData, // Pass the Map directly
+      );
+
+      print("Raw API Response: ${response.data}");
+      final rawResponse = response.data;
+      Map<String, dynamic> data;
+
+      if (rawResponse.isNotEmpty) {
+        data = jsonDecode(rawResponse);
+      } else {
+        data = {
+          'Status': 'False',
+          'Message': 'Received empty response from API.',
+        };
+      }
+
+      print("Parsed ID Validation Response: $data");
+      return data;
+    } catch (e) {
+      print("Error in validateIdNo: $e");
+      return {
+        'Status': 'False',
+        'Message': 'An error occurred during ID validation.',
+      };
+    }
+  }
+
+
+
+  Future<Map<String, dynamic>> submitFundtransfer({
+    required String amount,
+    required String idNo,
+    required String remark,
+  }) async {
+    try {
+      print("Starting submitFundRequest...");
+
+      _isLoading = true;
+
+      // Retrieve user ID
+      var formno = await cache.getUserFormNo();
+      print("User ID (FormNo): $formno");
+
+      // Create the JSON data to be sent with the file
+      final requestData = {
+        'request': [
+          {
+            'formno': formno,
+            'amount': amount,
+            'idno': idNo,
+            'remark': remark,
+          }
+        ]
+      };
+
+      print("Sending request with Raw Body:");
+      print(requestData);
+
+      // Fix: Pass the URL directly as a String instead of parsing it to a Uri
+      final response = await _apiClient.dio.post(
+        "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=fundtransfer",
+        data: requestData, // Pass the Map directly
+
+      );
+
+      print("Raw API Response: ${response.data}");
+      final rawResponse = response.data;
+
+      Map<String, dynamic> data;
+
+      if (rawResponse.isNotEmpty) {
+        data = jsonDecode(rawResponse);
+      } else {
+        print("Warning: Received empty or unexpected response from API. Assuming success.");
+        data = {
+          'Status': 'True',
+          'Message': 'Request submitted successfully!',
+        };
+      }
+
+      print("Parsed Response: $data");
+
+      _isLoading = false;
+      return data;
+    } catch (e) {
+      print("Error in submitFundRequest: $e");
+      _isLoading = false;
+      return {
+        'Status': 'False',
+        'Message': 'An error occurred. Please try again.',
+      };
+    }
+  }
+
 
   List<PaymodeModel> payMode = List.empty(growable: true);
   Future<dynamic> getPayModeList() async {
@@ -962,21 +1254,22 @@ class ProviderScreen extends ChangeNotifier {
   }
 
   List<UpiDetailModel> upiDetail = List.empty(growable: true);
-  Future<dynamic> getUPIDetailList() async {
+  List<FundBankListModel> fundBankListModel = List.empty(growable: true);
+  Future<dynamic> getBankList() async {
     _isLoading = true;
     notifyListeners();
 
     final response =
         await _apiClient.dio.get(ApiUrls.baseUrl, queryParameters: {
-      'ReqType': 'LoadCompanyUPIDetail',
+      'reqtype': 'bankdetails',
     });
     var data = json.decode(response.data);
     if (response.statusCode == 200) {
-      upiDetail = await List.castFrom(data['Data'].map((e) {
-        return UpiDetailModel.fromJson(e);
+      fundBankListModel = await List.castFrom(data['Data'].map((e) {
+        return FundBankListModel.fromJson(e);
       }).toList());
     }
-    print(upiDetail);
+    print(fundBankListModel);
     _isLoading = false;
     notifyListeners();
     return data;

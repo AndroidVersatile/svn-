@@ -394,3 +394,110 @@ class UserLoginDetailModel {
     "LoginPin": loginPin,
   };
 }
+///Home_Banner
+class HomeBannerModel {
+  int id;
+  String imageUrl;
+
+  HomeBannerModel({
+    required this.id,
+    required this.imageUrl,
+  });
+
+  factory HomeBannerModel.fromJson(Map<String, dynamic> json) {
+    return HomeBannerModel(
+      id: json["Id"],
+      imageUrl: json["ImageUrl"],
+    );
+  }
+}
+
+///Notification
+class NotificationModel {
+  int id;
+  String appNotification;
+
+  NotificationModel({
+    required this.id,
+    required this.appNotification,
+  });
+
+  factory NotificationModel.fromJson(Map<String, dynamic> json) => NotificationModel(
+    id: json["Id"],
+    appNotification: json["AppNotification"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "Id": id,
+    "AppNotification": appNotification,
+  };
+}
+///Fund_Bank_List
+class FundBankListModel {
+  int bankId;
+  String bankName;
+
+  FundBankListModel({
+    required this.bankId,
+    required this.bankName,
+  });
+
+  factory FundBankListModel.fromJson(Map<String, dynamic> json) => FundBankListModel(
+    bankId: json["BankId"],
+    bankName: json["BankName"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "BankId": bankId,
+    "BankName": bankName,
+  };
+}
+///Fund_Report
+class FundReportHistoryModel {
+  int requestId;
+  String idNo;
+  String bankName;
+  num? depositAmt;
+  String depositDate;
+  String transactionNo;
+  num? requestAmt;
+  String reqRemarks;
+  String requestStatus;
+  String responseRemarks;
+  String responseRts;
+  String reqTime;
+  String reqStatus;
+
+  FundReportHistoryModel({
+    required this.requestId,
+    required this.idNo,
+    required this.bankName,
+    this.depositAmt,
+    required this.depositDate,
+    required this.transactionNo,
+    this.requestAmt,
+    required this.reqRemarks,
+    required this.requestStatus,
+    required this.responseRemarks,
+    required this.responseRts,
+    required this.reqTime,
+    required this.reqStatus,
+  });
+
+  factory FundReportHistoryModel.fromJson(Map<String, dynamic> json) =>
+      FundReportHistoryModel(
+        requestId: json["RequestID"],
+        idNo: json["IdNo"],
+        bankName: json["BankName"],
+        depositAmt: json["DepositAmt"],
+        depositDate: json["DepositDate"],
+        transactionNo: json["TransactionNo"],
+        requestAmt: json["RequestAmt"],
+        reqRemarks: json["ReqRemarks"],
+        requestStatus: json["RequestStatus"],
+        responseRemarks: json["ResponseRemarks"],
+        responseRts: json["ResponseRTS"],
+        reqTime: json["ReqTime"],
+        reqStatus: json["ReqStatus"],
+      );
+}

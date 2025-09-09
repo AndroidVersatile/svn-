@@ -109,7 +109,9 @@ class _ScantoPayScreenState extends State<ScantoPayScreen> {
         child: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF018CCF), Color(0xFF018CCF)],
+              colors: [     Colors.deepPurple,
+                Colors
+                    .deepPurple,],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),

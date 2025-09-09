@@ -31,8 +31,8 @@ class CustomElevatedBtn extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             colors: [
-              Color(0xFFE95168), // Pink
-              Color(0xFFE95168), // Purple
+              Colors.deepPurple,
+              Colors.deepPurple,
             ],
           ),
           borderRadius: BorderRadius.circular(8),

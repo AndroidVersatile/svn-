@@ -57,35 +57,35 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
           ],
         ),
 
-        // ✅ Floating QR Button (moved slightly lower)
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        floatingActionButton: GestureDetector(
-          onTap: () {
-            setState(() {
-              currentPage = 1;
-              _pageController.jumpToPage(1);
-            });
-          },
-          child: Padding(
-            padding:  EdgeInsets.only(top: 10),
-            child: Container(
-              height: 60,
-              width: 65,
-              margin: const EdgeInsets.only(top: 50),
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: [Color(0xFFE91E63), Color(0xFFE91E63)],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-
-              ),
-              padding: const EdgeInsets.all(12),
-              child: const Icon(Icons.qr_code_scanner, color: Colors.white, size: 35),
-            ),
-          ),
-        ),
+        // // ✅ Floating QR Button (moved slightly lower)
+        // floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        // floatingActionButton: GestureDetector(
+        //   onTap: () {
+        //     setState(() {
+        //       currentPage = 1;
+        //       _pageController.jumpToPage(1);
+        //     });
+        //   },
+        //   child: Padding(
+        //     padding:  EdgeInsets.only(top: 10),
+        //     child: Container(
+        //       height: 60,
+        //       width: 65,
+        //       margin: const EdgeInsets.only(top: 50),
+        //       decoration: const BoxDecoration(
+        //         shape: BoxShape.circle,
+        //         gradient: LinearGradient(
+        //           colors: [Color(0xFFE91E63), Color(0xFFE91E63)],
+        //           begin: Alignment.topCenter,
+        //           end: Alignment.bottomCenter,
+        //         ),
+        //
+        //       ),
+        //       padding: const EdgeInsets.all(12),
+        //       child: const Icon(Icons.qr_code_scanner, color: Colors.white, size: 35),
+        //     ),
+        //   ),
+        // ),
 
         // ✅ Bottom Navigation Bar
         bottomNavigationBar: BottomAppBar(

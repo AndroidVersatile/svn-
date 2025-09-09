@@ -100,6 +100,19 @@ class AppCache {
     await prefs.setString('userId', userId);
   }
 
+  static const String _loginPinKey = 'loginPin';
+
+  // Method to save the LoginPin
+  Future<void> saveLoginPin(String mpin) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_loginPinKey, mpin);
+  }
+
+  // Method to get the LoginPin
+  Future<String?> getLoginPin() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_loginPinKey);
+  }
 
 
   setUserMobile(user) async {
@@ -120,6 +133,8 @@ class AppCache {
       return false; // Return false in case of an error
     }
   }
+
+
 
   saveUserPass(String pass) async {
     await _prefs?.setString(userPass, pass);

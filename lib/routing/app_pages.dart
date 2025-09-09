@@ -18,6 +18,7 @@ class AppPages {
   static const String mobileRecharge = '/mobileRecharge';
   static const String rechargePlanDetail = '/rechargePlanDetail';
   static const String rechargePlan = '/rechargePlan';
+  static const String rechargePlanSecond = '/rechargePlanSecond';
   static const String dthRecharge = '/dthRecharge';
   static const String updatedprofile = '/updatedprofile';
   static const String upgradeid = '/upgradeid';
@@ -28,6 +29,8 @@ class AppPages {
   static const String withdrawRequestFormScreen = '/withdrawRequestFormScreen';
   static const String electricityScreen = '/electricityScreen';
   static const String notificationscreen = '/notificationscreen';
+  static const String CashbackHistory = '/CashbackHistory';
+  static const String RechargeReportScreen = '/RechargeReportScreen';
   static const String referearnScreen = '/referearnScreen';
   static const String rewardScreen = '/rewardScreen';
   static const String moneytransferScreen = '/moneytransferScreen';
@@ -38,5 +41,13 @@ class AppPages {
   static const String benefitscategoreyscreen = "/benefitscategoreyscreen";
   static const String myorderscreen = "/myorderscreen";
   static const String walletscreen ="/walletscreen";
+  static const String swalletscreen ="/swalletscreen";
   static const String rechargesuccessscreen ="/rechargesuccessscreen";
+  static const String fundRequest ="/fundRequest";
+  static const String fundReport ="/fundReport";
+  static const String fundTransfer ="/fundTransfer";
+  static const String mpinVerification ="/mpinVerification";
+  static const String mpinVerificationDth ="/mpinVerificationDth";
+  static const String mpinVerificationFund ="/mpinVerificationFund";
+  static const String mpinVerificationFundTransfer ="/mpinVerificationFundTransfer";
 }

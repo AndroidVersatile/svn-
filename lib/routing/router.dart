@@ -18,18 +18,25 @@ import '../Screens/Recharge_Screen/electricity.dart';
 import '../Screens/Recharge_Screen/insuranse_screen.dart';
 import '../Screens/Recharge_Screen/money_transfer_screen.dart';
 import '../Screens/Recharge_Screen/recharge_detail_creen.dart';
+import '../Screens/Recharge_Screen/recharge_detail_screen_second.dart';
 import '../Screens/Recharge_Screen/recharge_plan_screen.dart';
 import '../Screens/Recharge_Screen/recharge_success.dart';
 import '../Screens/Recharge_Screen/refer_earn_screen.dart';
 import '../Screens/Recharge_Screen/reward_screen.dart';
 import '../Screens/Transction history/transaction_history.dart';
+import '../Screens/cashback_history.dart';
 import '../Screens/customer_selection.dart';
 import '../Screens/customnavbar_screen.dart';
+import '../Screens/fund_report_screen.dart';
+import '../Screens/fund_request_screen.dart';
+import '../Screens/fund_transfer_screen.dart';
 import '../Screens/notification_screen.dart';
 import '../Screens/receivemoney_screen.dart';
+import '../Screens/recharge_report_screen.dart';
 import '../Screens/scantopay_screen.dart';
 import '../Screens/sendmoney_screen.dart';
 import '../Screens/splash_screen.dart';
+import '../Screens/swallet_screen.dart';
 import '../Screens/wallet_screen.dart';
 import '../models/recharge_model.dart';
 import '../models/user_model.dart';
@@ -154,6 +161,14 @@ GoRouter buildRouter(BuildContext context, String initialRoute) {
           return RechargePlanScreen();
         },
       ),
+
+      GoRoute(
+        path: AppPages.rechargePlanSecond,
+        name: AppPages.rechargePlanSecond,
+        builder: (context, state) {
+          return RechargePlanScreenSecond();
+        },
+      ),
       GoRoute(
         path: AppPages.rechargePlanDetail,
         name: AppPages.rechargePlanDetail,
@@ -190,6 +205,20 @@ GoRouter buildRouter(BuildContext context, String initialRoute) {
         name: AppPages.notificationscreen,
         builder: (context, state) {
           return NotificationScreen();
+        },
+      ),
+      GoRoute(
+        path: AppPages.CashbackHistory,
+        name: AppPages.CashbackHistory,
+        builder: (context, state) {
+          return CashbackHistory();
+        },
+      ),
+      GoRoute(
+        path: AppPages.RechargeReportScreen,
+        name: AppPages.RechargeReportScreen,
+        builder: (context, state) {
+          return RechargeReportScreen();
         },
       ),
       GoRoute(
@@ -253,6 +282,77 @@ GoRouter buildRouter(BuildContext context, String initialRoute) {
         name: AppPages.walletscreen,
         builder: (context, state) {
           return WalletScreen();
+        },
+      ),
+      GoRoute(
+        path: AppPages.swalletscreen,
+        name: AppPages.swalletscreen,
+        builder: (context, state) {
+          return SwalletScreen();
+        },
+      ),
+      GoRoute(
+        path: AppPages.fundRequest,
+        name: AppPages.fundRequest,
+        builder: (context, state) {
+          return FundRequestScreen();
+        },
+      ),
+      GoRoute(
+        path: AppPages.fundReport,
+        name: AppPages.fundReport,
+        builder: (context, state) {
+          return FundReportScreen();
+        },
+      ),
+      GoRoute(
+        path: AppPages.mpinVerification,
+        name: AppPages.mpinVerification,
+
+
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          return MpinVerificationScreen(
+            mobile: data['mobile'],
+            amount: data['amount'],
+            operatorCode: data['operatorCode'],
+          );
+        },
+      ),
+      GoRoute(
+        path: AppPages.mpinVerificationFund,
+        name: AppPages.mpinVerificationFund,
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          return MpinVerificationScreenFund(requestData: data);
+        },
+      ),
+      GoRoute(
+        path: AppPages.mpinVerificationFundTransfer,
+        name: AppPages.mpinVerificationFundTransfer,
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          return MpinVerificationScreenFundTransfer(transferData: data);
+        },
+      ),
+      GoRoute(
+        path: AppPages.mpinVerificationDth, // Add the new route
+        name: AppPages.mpinVerificationDth,
+
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          return MpinVerificationScreenDth(
+            number: data['number'],
+            amount: data['amount'],
+            operatorCode: data['operatorCode'],
+          );
+        },
+      ),
+      GoRoute(
+        path: AppPages.fundTransfer,
+        name: AppPages.fundTransfer,
+        builder: (context, state) {
+          return FundTransferScreen();
         },
       ),
       GoRoute(
