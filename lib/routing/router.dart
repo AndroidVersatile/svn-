@@ -38,6 +38,7 @@ import '../Screens/sendmoney_screen.dart';
 import '../Screens/splash_screen.dart';
 import '../Screens/swallet_screen.dart';
 import '../Screens/wallet_screen.dart';
+import '../Screens/withdraw_screen.dart';
 import '../models/recharge_model.dart';
 import '../models/user_model.dart';
 import '../widgets/error_utils.dart';
@@ -226,6 +227,13 @@ GoRouter buildRouter(BuildContext context, String initialRoute) {
         name: AppPages.referearnScreen,
         builder: (context, state) {
           return ReferEarnScreen();
+        },
+      ),
+      GoRoute(
+        path: AppPages.withdrawRequestFormScreen,
+        name: AppPages.withdrawRequestFormScreen,
+        builder: (context, state) {
+          return WithdrawScreen();
         },
       ),
       GoRoute(

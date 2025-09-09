@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:uonly_app/providers/loginProvider.dart';
 import 'package:uonly_app/routing/app_pages.dart';
@@ -16,7 +17,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-  class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
@@ -169,23 +170,7 @@ class HomeScreen extends StatefulWidget {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      // const SizedBox(height: 16),
-                      // const Text(
-                      //   'ID No',
-                      //   style: TextStyle(color: Colors.white70, fontSize: 14),
-                      // ),
-                      // Text(
-                      //   memberId ?? "Loading...",
-                      //   style: const TextStyle(
-                      //     color: Colors.white,
-                      //     fontSize: 18,
-                      //     fontWeight: FontWeight.bold,
-                      //   ),
-                      // ),
                       const Spacer(),
-
-                      // Wallet Balance Section
-                      // Wallet & S-Wallet Section
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 18),
@@ -256,180 +241,7 @@ class HomeScreen extends StatefulWidget {
                     ],
                   ),
                 ),
-
                 AppTheme.verticalSpacing(),
-                // Row(
-                //   children: [
-                //     Expanded(
-                //       flex: 2,
-                //       child: Container(
-                //         height: 140,
-                //         margin: const EdgeInsets.only(right: 8),
-                //         decoration: BoxDecoration(
-                //           color: Colors.white,
-                //           borderRadius: BorderRadius.circular(12),
-                //           boxShadow: [
-                //             BoxShadow(
-                //               color: Colors.grey.withOpacity(0.2),
-                //               blurRadius: 5,
-                //               offset: const Offset(0, 2),
-                //             ),
-                //           ],
-                //         ),
-                //         padding: const EdgeInsets.all(12),
-                //         child: Column(
-                //           crossAxisAlignment: CrossAxisAlignment.start,
-                //           children: [
-                //             Row(
-                //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //               children: [
-                //                 const Flexible(
-                //                   child: Text(
-                //                     'Recharge & Pay Bills',
-                //                     style: TextStyle(
-                //                         fontWeight: FontWeight.w500, fontSize: 13),
-                //                     overflow: TextOverflow.ellipsis,
-                //                   ),
-                //                 ),
-                //                 Text(
-                //                   'View All',
-                //                   style: TextStyle(
-                //                     color: Colors.red,
-                //                     fontSize: 13,
-                //                     decoration: TextDecoration.underline,
-                //                     decorationColor: Colors.red,
-                //                   ),
-                //                 ),
-                //               ],
-                //             ),
-                //             const SizedBox(height: 15),
-                //             SingleChildScrollView(
-                //               scrollDirection: Axis.horizontal,
-                //               child: Row(
-                //                 crossAxisAlignment: CrossAxisAlignment.start,
-                //                 children: [
-                //                   GestureDetector(
-                //                     onTap: () {
-                //                       context.pushNamed(AppPages.rechargePlan);
-                //                     },
-                //                     child: Column(
-                //                       children: [
-                //                         Image.asset(
-                //                           "assets/mobile.png",
-                //                           height: 50,
-                //                           fit: BoxFit.fill,
-                //                           color: const Color(0xFF8E2DE2),
-                //                           colorBlendMode: BlendMode.srcIn,
-                //                         ),
-                //                         const SizedBox(height: 5),
-                //                         const Text('Mobile', style: TextStyle(fontSize: 12)),
-                //                       ],
-                //                     ),
-                //                   ),
-                //                   const SizedBox(width: 16),
-                //                   GestureDetector(
-                //                     onTap: () {
-                //                       context.pushNamed(AppPages.dthRecharge);
-                //                     },
-                //                     child: Column(
-                //                       children: [
-                //                         Image.asset(
-                //                           "assets/dth.png",
-                //                           height: 50,
-                //                           fit: BoxFit.fill,
-                //                           color: const Color(0xFF8E2DE2),
-                //                           colorBlendMode: BlendMode.srcIn,
-                //                         ),
-                //                         const SizedBox(height: 5),
-                //                         const Text('DTH', style: TextStyle(fontSize: 12)),
-                //                       ],
-                //                     ),
-                //                   ),
-                //                   const SizedBox(width: 16),
-                //                   GestureDetector(
-                //                     onTap: () {
-                //                       context.pushNamed(AppPages.electricityScreen);
-                //                     },
-                //                     child: Column(
-                //                       children: [
-                //                         Image.asset(
-                //                           "assets/electricity.png",
-                //                           height: 50,
-                //                           fit: BoxFit.fill,
-                //                           color: const Color(0xFF8E2DE2),
-                //                           colorBlendMode: BlendMode.srcIn,
-                //                         ),
-                //                         const SizedBox(height: 5),
-                //                         const Text('Electricity', style: TextStyle(fontSize: 12)),
-                //                       ],
-                //                     ),
-                //                   ),
-                //                   const SizedBox(width: 16),
-                //                   GestureDetector(
-                //                     onTap: () {
-                //                       context.pushNamed(AppPages.bbpsScreen);
-                //                     },
-                //                     child: Column(
-                //                       children: [
-                //                         Image.asset(
-                //                           "assets/bbps.png",
-                //                           height: 50,
-                //                           fit: BoxFit.fill,
-                //                           color: const Color(0xFF8E2DE2),
-                //                           colorBlendMode: BlendMode.srcIn,
-                //                         ),
-                //                         const SizedBox(height: 5),
-                //                         const Text('BBPS', style: TextStyle(fontSize: 12)),
-                //                       ],
-                //                     ),
-                //                   ),
-                //                   const SizedBox(width: 16),
-                //                   GestureDetector(
-                //                     onTap: () {
-                //                       context.pushNamed(AppPages.insuranseScreen);
-                //                     },
-                //                     child: Column(
-                //                       children: [
-                //                         Image.asset(
-                //                           "assets/insurance.png",
-                //                           height: 50,
-                //                           fit: BoxFit.fill,
-                //                           color: const Color(0xFF8E2DE2),
-                //                           colorBlendMode: BlendMode.srcIn,
-                //                         ),
-                //                         const SizedBox(height: 5),
-                //                         const Text('Insurance', style: TextStyle(fontSize: 12)),
-                //                       ],
-                //                     ),
-                //                   ),
-                //                   const SizedBox(width: 16),
-                //                   GestureDetector(
-                //                     onTap: () {
-                //                       context.pushNamed(AppPages.moneytransferScreen);
-                //                     },
-                //                     child: Column(
-                //                       children: [
-                //                         Image.asset(
-                //                           "assets/moneytransfer.png",
-                //                           height: 50,
-                //                           fit: BoxFit.fill,
-                //                           color: const Color(0xFF8E2DE2),
-                //                           colorBlendMode: BlendMode.srcIn,
-                //                         ),
-                //                         const SizedBox(height: 5),
-                //                         const Text('Money Transfer', style: TextStyle(fontSize: 12)),
-                //                       ],
-                //                     ),
-                //                   ),
-                //                 ],
-                //               ),
-                //             ),
-                //           ],
-                //         ),
-                //       ),
-                //     ),
-                //   ],
-                // ),
                 Row(
                   children: [
                     Expanded(
@@ -614,7 +426,6 @@ class HomeScreen extends StatefulWidget {
                     },
                   ),
                 ),
-
                 AppTheme.verticalSpacing(mul: 1),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -833,6 +644,132 @@ class HomeScreen extends StatefulWidget {
                   ],
                 ),
                 AppTheme.verticalSpacing(mul: 1),
+                // Container(
+                //   padding: const EdgeInsets.all(16),
+                //   margin:
+                //       const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+                //   decoration: BoxDecoration(
+                //     borderRadius: BorderRadius.circular(20),
+                //     gradient: const LinearGradient(
+                //       colors: [Color(0xFFCE93D8), Color(0xFF673AB7)],
+                //       begin: Alignment.topLeft,
+                //       end: Alignment.bottomRight,
+                //     ),
+                //     boxShadow: [
+                //       BoxShadow(
+                //         color: const Color(0xFF673AB7).withOpacity(0.4),
+                //         blurRadius: 15,
+                //         offset: const Offset(0, 8),
+                //       ),
+                //     ],
+                //   ),
+                //   child: Stack(
+                //     children: [
+                //       // Decorative background stars
+                //       Positioned(
+                //         top: -10,
+                //         right: -10,
+                //         child: Icon(
+                //           Icons.star_rounded,
+                //           color: Colors.white.withOpacity(0.1),
+                //           size: 80,
+                //         ),
+                //       ),
+                //       Positioned(
+                //         bottom: -10,
+                //         left: -10,
+                //         child: Icon(
+                //           Icons.star_rounded,
+                //           color: Colors.white.withOpacity(0.1),
+                //           size: 80,
+                //         ),
+                //       ),
+                //
+                //       // Main content Row
+                //       Row(
+                //         crossAxisAlignment: CrossAxisAlignment.center,
+                //         children: [
+                //           // Cashback coin image
+                //           ClipRRect(
+                //             borderRadius: BorderRadius.circular(15),
+                //             child: Image.asset(
+                //               'assets/cashback_coin.png',
+                //               fit: BoxFit.cover,
+                //               height: 100,
+                //               width: 100,
+                //             ),
+                //           ),
+                //           const SizedBox(width: 16),
+                //
+                //           // Text and button section
+                //           Expanded(
+                //             child: Column(
+                //               crossAxisAlignment: CrossAxisAlignment.start,
+                //               children: [
+                //                 // Text(
+                //                 //   "Ready to Cash Out?",
+                //                 //   style: GoogleFonts.montserrat(
+                //                 //     fontWeight: FontWeight.w600,
+                //                 //     fontSize: 16,
+                //                 //     color: Colors.white,
+                //                 //   ),
+                //                 // ),
+                //                 const SizedBox(height: 5),
+                //                 Text(
+                //                   "Your earnings are waiting. Tap to withdraw securely.",
+                //                   style: GoogleFonts.poppins(
+                //                     fontWeight: FontWeight.bold,
+                //                     fontSize: 18,
+                //                     color: Colors.white.withOpacity(0.9),
+                //                   ),
+                //                 ),
+                //                 const SizedBox(height: 12),
+                //                 GestureDetector(
+                //                   onTap: () {
+                //                     context.pushNamed(
+                //                         AppPages.withdrawRequestFormScreen);
+                //                   },
+                //                   child: Container(
+                //                     padding: const EdgeInsets.symmetric(
+                //                         horizontal: 12, vertical: 8),
+                //                     decoration: BoxDecoration(
+                //                       color: Colors.white.withOpacity(0.2),
+                //                       borderRadius: BorderRadius.circular(20),
+                //                       border: Border.all(
+                //                         color: Colors.white.withOpacity(0.4),
+                //                         width: 1,
+                //                       ),
+                //                     ),
+                //                     child: const Row(
+                //                       mainAxisSize: MainAxisSize.min,
+                //                       children: [
+                //                         Text(
+                //                           "Withdraw Now",
+                //                           style: TextStyle(
+                //                             color: Colors.white,
+                //                             fontSize: 13,
+                //                             fontWeight: FontWeight.bold,
+                //                           ),
+                //                         ),
+                //                         SizedBox(width: 5),
+                //                         Icon(
+                //                           Icons.arrow_forward_ios,
+                //                           size: 14,
+                //                           color: Colors.white,
+                //                         ),
+                //                       ],
+                //                     ),
+                //                   ),
+                //                 ),
+                //               ],
+                //             ),
+                //           ),
+                //         ],
+                //       ),
+                //     ],
+                //   ),
+                // ),
+                AppTheme.verticalSpacing(mul: 1),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -962,7 +899,6 @@ class HomeScreen extends StatefulWidget {
                     ),
                   ],
                 ),
-
                 AppTheme.verticalSpacing(mul: 1),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -1003,85 +939,6 @@ class HomeScreen extends StatefulWidget {
                   ),
                 ),
                 AppTheme.verticalSpacing(),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFixedCard(String imagePath, String label, VoidCallback onTap) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 5.0),
-      child: GestureDetector(
-        onTap: onTap,
-        child: Card(
-          elevation: 1,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          child: Container(
-            height: 90,
-            width: 90,
-            alignment: Alignment.center,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(
-                  imagePath,
-                  height: 45,
-                  width: 45,
-                  fit: BoxFit.fill,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  label,
-                  style: const TextStyle(fontSize: 12),
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFixedHorizontalCard(
-    String imagePath,
-    String title, {
-    required VoidCallback onTap,
-  }) {
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
-        child: Card(
-          elevation: 1,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          child: Container(
-            height: 60,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-              children: [
-                Image.asset(
-                  imagePath,
-                  height: 30,
-                  fit: BoxFit.fill,
-                  color: const Color(0xFF3621F3),
-                  colorBlendMode: BlendMode.srcIn,
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: const TextStyle(
-                        fontSize: 12, fontWeight: FontWeight.w700),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
               ],
             ),
           ),
