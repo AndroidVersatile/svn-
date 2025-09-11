@@ -7,6 +7,7 @@ import '../widgets/error_utils.dart';
 import 'Login/home_screen.dart';
 
 import 'Transction history/transaction_history.dart';
+import 'e_visiting_card.dart';
 
 class CustomBottomNavBar extends StatefulWidget {
   const CustomBottomNavBar({Key? key}) : super(key: key);
@@ -22,10 +23,13 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
   @override
   void initState() {
     super.initState();
-    _fetchCounts();
+    // _fetchCounts(); // Assuming this is handled elsewhere
   }
 
-  Future<void> _fetchCounts() async {
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
   @override
@@ -33,9 +37,10 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
     return PopScope(
       canPop: false,
       onPopInvoked: (didPop) {
+        if (didPop) return;
         ErrorUtils.showConfirmDialog(
           context,
-          color: context.colorScheme.primary,
+          color: Theme.of(context).colorScheme.primary,
           onConfirm: () {
             SystemNavigator.pop();
           },
@@ -52,42 +57,10 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
           },
           children: const [
             HomeScreen(),
-            ScantoPayScreen(),
+            EVisitingCard(),
             HistoryScreen(),
           ],
         ),
-
-        // // ✅ Floating QR Button (moved slightly lower)
-        // floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        // floatingActionButton: GestureDetector(
-        //   onTap: () {
-        //     setState(() {
-        //       currentPage = 1;
-        //       _pageController.jumpToPage(1);
-        //     });
-        //   },
-        //   child: Padding(
-        //     padding:  EdgeInsets.only(top: 10),
-        //     child: Container(
-        //       height: 60,
-        //       width: 65,
-        //       margin: const EdgeInsets.only(top: 50),
-        //       decoration: const BoxDecoration(
-        //         shape: BoxShape.circle,
-        //         gradient: LinearGradient(
-        //           colors: [Color(0xFFE91E63), Color(0xFFE91E63)],
-        //           begin: Alignment.topCenter,
-        //           end: Alignment.bottomCenter,
-        //         ),
-        //
-        //       ),
-        //       padding: const EdgeInsets.all(12),
-        //       child: const Icon(Icons.qr_code_scanner, color: Colors.white, size: 35),
-        //     ),
-        //   ),
-        // ),
-
-        // ✅ Bottom Navigation Bar
         bottomNavigationBar: BottomAppBar(
           shape: const CircularNotchedRectangle(),
           notchMargin: 0,
@@ -98,8 +71,9 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                buildNavItem(imagePath:"assets/home.png", label: 'Home', index: 0, ),
-                buildNavItem(imagePath:"assets/history.png", label: 'History', index: 2,),
+                buildNavItem(imagePath:"assets/home.png", label: 'Home', index: 0),
+                buildNavItem(imagePath:"assets/card.png", label: 'Card', index: 1),
+                buildNavItem(imagePath:"assets/history.png", label: 'History', index: 2),
               ],
             ),
           ),
@@ -109,6 +83,7 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
   }
 
   Widget buildNavItem({required String imagePath, required String label, required int index}) {
+    final bool isSelected = currentPage == index;
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -120,18 +95,28 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(imagePath,height: 30,fit: BoxFit.fill,),
-
-          SizedBox(height: 4),
+          Image.asset(
+            imagePath,
+            height: 30,
+            color: isSelected ? Colors.black : Colors.grey,
+          ),
+          const SizedBox(height: 4),
           Text(
             label,
             style: TextStyle(
               fontSize: 12,
-              color: currentPage == index ? Colors.black : Colors.grey,
+              color: isSelected ? Colors.black : Colors.grey,
             ),
           ),
         ],
       ),
     );
+  }
+}
+class CardScreen extends StatelessWidget {
+  const CardScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return const Center(child: Text('Card Screen'));
   }
 }

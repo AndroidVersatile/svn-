@@ -364,6 +364,13 @@ GoRouter buildRouter(BuildContext context, String initialRoute) {
         },
       ),
       GoRoute(
+        path: AppPages.changePassword,
+        name: AppPages.changePassword,
+        builder: (context, state) {
+          return ChangePasswordScreen();
+        },
+      ),
+      GoRoute(
         path: AppPages.rechargesuccessscreen,
         name: AppPages.rechargesuccessscreen,
         builder: (context, state) {

@@ -108,6 +108,40 @@ class AppCache {
     await prefs.setString(_loginPinKey, mpin);
   }
 
+
+
+  Future<void> saveStateName(String stateName) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('stateName', stateName);
+  }
+
+
+  Future<void> saveMobileNo(String mobileNo) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mobileNo', mobileNo);
+  }
+
+  Future<String?> getMobileNo() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('mobileNo');
+  }
+
+  Future<void> saveIdNo(String idNo) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('idNo', idNo);
+  }
+
+  Future<String?> getStateName() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('stateName');
+  }
+
+  Future<String?> getIdNo() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('IdNo');
+  }
+
+
   // Method to get the LoginPin
   Future<String?> getLoginPin() async {
     final prefs = await SharedPreferences.getInstance();

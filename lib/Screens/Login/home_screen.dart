@@ -76,9 +76,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 const CircleAvatar(
                   backgroundColor: Colors.white,
                   child: Icon(
-                    Icons.person, // Person icon
-                    color: Colors.grey, // Icon ka color
-                    size: 20, // Icon ka size
+                    Icons.person,
+                    color: Colors.grey,
+                    size: 20,
                   ),
                 ),
                 const SizedBox(width: 5),
@@ -95,35 +95,63 @@ class _HomeScreenState extends State<HomeScreen> {
                   context.pushNamed(AppPages.notificationscreen);
                 },
               ),
-              IconButton(
-                icon: const Icon(Icons.logout, color: Colors.white),
-                onPressed: () async {
-                  final loginProvider = context.read<ProviderScreen>();
-                  bool isLoggedOut = await loginProvider.cache.logout();
 
-                  if (isLoggedOut) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Logout successful',
-                          style: TextStyle(color: Colors.white),
+              // Settings Icon with Dropdown Menu
+              PopupMenuButton<String>(
+                icon: const Icon(Icons.settings, color: Colors.white),
+                onSelected: (value) async {
+                  if (value == 'logout') {
+                    final loginProvider = context.read<ProviderScreen>();
+                    bool isLoggedOut = await loginProvider.cache.logout();
+
+                    if (isLoggedOut) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Logout successful',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                          backgroundColor: Colors.green,
                         ),
-                        backgroundColor: Colors.green,
-                      ),
-                    );
-                    context.goNamed(AppPages.customerselection);
-                  } else {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Logout failed, try again',
-                          style: TextStyle(color: Colors.white),
+                      );
+                      context.goNamed(AppPages.customerselection);
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Logout failed, try again',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                          backgroundColor: Colors.red,
                         ),
-                        backgroundColor: Colors.red,
-                      ),
-                    );
+                      );
+                    }
+                  } else if (value == 'change_password') {
+                    context.pushNamed(AppPages.changePassword); // Change Password ka page
                   }
                 },
+                itemBuilder: (context) => [
+                  const PopupMenuItem(
+                    value: 'change_password',
+                    child: Row(
+                      children: [
+                        Icon(Icons.lock, color: Colors.black),
+                        SizedBox(width: 8),
+                        Text("Change Password"),
+                      ],
+                    ),
+                  ),
+                  const PopupMenuItem(
+                    value: 'logout',
+                    child: Row(
+                      children: [
+                        Icon(Icons.logout, color: Colors.black),
+                        SizedBox(width: 8),
+                        Text("Logout"),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -644,131 +672,131 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
                 AppTheme.verticalSpacing(mul: 1),
-                // Container(
-                //   padding: const EdgeInsets.all(16),
-                //   margin:
-                //       const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-                //   decoration: BoxDecoration(
-                //     borderRadius: BorderRadius.circular(20),
-                //     gradient: const LinearGradient(
-                //       colors: [Color(0xFFCE93D8), Color(0xFF673AB7)],
-                //       begin: Alignment.topLeft,
-                //       end: Alignment.bottomRight,
-                //     ),
-                //     boxShadow: [
-                //       BoxShadow(
-                //         color: const Color(0xFF673AB7).withOpacity(0.4),
-                //         blurRadius: 15,
-                //         offset: const Offset(0, 8),
-                //       ),
-                //     ],
-                //   ),
-                //   child: Stack(
-                //     children: [
-                //       // Decorative background stars
-                //       Positioned(
-                //         top: -10,
-                //         right: -10,
-                //         child: Icon(
-                //           Icons.star_rounded,
-                //           color: Colors.white.withOpacity(0.1),
-                //           size: 80,
-                //         ),
-                //       ),
-                //       Positioned(
-                //         bottom: -10,
-                //         left: -10,
-                //         child: Icon(
-                //           Icons.star_rounded,
-                //           color: Colors.white.withOpacity(0.1),
-                //           size: 80,
-                //         ),
-                //       ),
-                //
-                //       // Main content Row
-                //       Row(
-                //         crossAxisAlignment: CrossAxisAlignment.center,
-                //         children: [
-                //           // Cashback coin image
-                //           ClipRRect(
-                //             borderRadius: BorderRadius.circular(15),
-                //             child: Image.asset(
-                //               'assets/cashback_coin.png',
-                //               fit: BoxFit.cover,
-                //               height: 100,
-                //               width: 100,
-                //             ),
-                //           ),
-                //           const SizedBox(width: 16),
-                //
-                //           // Text and button section
-                //           Expanded(
-                //             child: Column(
-                //               crossAxisAlignment: CrossAxisAlignment.start,
-                //               children: [
-                //                 // Text(
-                //                 //   "Ready to Cash Out?",
-                //                 //   style: GoogleFonts.montserrat(
-                //                 //     fontWeight: FontWeight.w600,
-                //                 //     fontSize: 16,
-                //                 //     color: Colors.white,
-                //                 //   ),
-                //                 // ),
-                //                 const SizedBox(height: 5),
-                //                 Text(
-                //                   "Your earnings are waiting. Tap to withdraw securely.",
-                //                   style: GoogleFonts.poppins(
-                //                     fontWeight: FontWeight.bold,
-                //                     fontSize: 18,
-                //                     color: Colors.white.withOpacity(0.9),
-                //                   ),
-                //                 ),
-                //                 const SizedBox(height: 12),
-                //                 GestureDetector(
-                //                   onTap: () {
-                //                     context.pushNamed(
-                //                         AppPages.withdrawRequestFormScreen);
-                //                   },
-                //                   child: Container(
-                //                     padding: const EdgeInsets.symmetric(
-                //                         horizontal: 12, vertical: 8),
-                //                     decoration: BoxDecoration(
-                //                       color: Colors.white.withOpacity(0.2),
-                //                       borderRadius: BorderRadius.circular(20),
-                //                       border: Border.all(
-                //                         color: Colors.white.withOpacity(0.4),
-                //                         width: 1,
-                //                       ),
-                //                     ),
-                //                     child: const Row(
-                //                       mainAxisSize: MainAxisSize.min,
-                //                       children: [
-                //                         Text(
-                //                           "Withdraw Now",
-                //                           style: TextStyle(
-                //                             color: Colors.white,
-                //                             fontSize: 13,
-                //                             fontWeight: FontWeight.bold,
-                //                           ),
-                //                         ),
-                //                         SizedBox(width: 5),
-                //                         Icon(
-                //                           Icons.arrow_forward_ios,
-                //                           size: 14,
-                //                           color: Colors.white,
-                //                         ),
-                //                       ],
-                //                     ),
-                //                   ),
-                //                 ),
-                //               ],
-                //             ),
-                //           ),
-                //         ],
-                //       ),
-                //     ],
-                //   ),
-                // ),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFCE93D8), Color(0xFF673AB7)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF673AB7).withOpacity(0.4),
+                        blurRadius: 15,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: Stack(
+                    children: [
+                      // Decorative background stars
+                      Positioned(
+                        top: -10,
+                        right: -10,
+                        child: Icon(
+                          Icons.star_rounded,
+                          color: Colors.white.withOpacity(0.1),
+                          size: 80,
+                        ),
+                      ),
+                      Positioned(
+                        bottom: -10,
+                        left: -10,
+                        child: Icon(
+                          Icons.star_rounded,
+                          color: Colors.white.withOpacity(0.1),
+                          size: 80,
+                        ),
+                      ),
+
+                      // Main content Row
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          // Cashback coin image
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(15),
+                            child: Image.asset(
+                              'assets/cashback_coin.png',
+                              fit: BoxFit.cover,
+                              height: 100,
+                              width: 100,
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+
+                          // Text and button section
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Text(
+                                //   "Ready to Cash Out?",
+                                //   style: GoogleFonts.montserrat(
+                                //     fontWeight: FontWeight.w600,
+                                //     fontSize: 16,
+                                //     color: Colors.white,
+                                //   ),
+                                // ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  "Your earnings are waiting. Tap to withdraw securely.",
+                                  style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                    color: Colors.white.withOpacity(0.9),
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                GestureDetector(
+                                  onTap: () {
+                                    context.pushNamed(
+                                        AppPages.withdrawRequestFormScreen);
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 8),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withOpacity(0.2),
+                                      borderRadius: BorderRadius.circular(20),
+                                      border: Border.all(
+                                        color: Colors.white.withOpacity(0.4),
+                                        width: 1,
+                                      ),
+                                    ),
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          "Withdraw Now",
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        SizedBox(width: 5),
+                                        Icon(
+                                          Icons.arrow_forward_ios,
+                                          size: 14,
+                                          color: Colors.white,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
                 AppTheme.verticalSpacing(mul: 1),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,

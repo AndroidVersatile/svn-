@@ -501,3 +501,84 @@ class FundReportHistoryModel {
         reqStatus: json["ReqStatus"],
       );
 }
+///Withdraw_Model
+class WithdrawReportModel {
+  String idNo;
+  String memFirstName;
+  int id;
+  int formNo;
+  int amount;
+  String remark;
+  String tDate;
+  String sts;
+  String arDate;
+  String arRemark;
+  int userId;
+  String arStatus;
+
+  WithdrawReportModel({
+    required this.idNo,
+    required this.memFirstName,
+    required this.id,
+    required this.formNo,
+    required this.amount,
+    required this.remark,
+    required this.tDate,
+    required this.sts,
+    required this.arDate,
+    required this.arRemark,
+    required this.userId,
+    required this.arStatus,
+  });
+
+  factory WithdrawReportModel.fromJson(Map<String, dynamic> json) => WithdrawReportModel(
+    idNo: json["IdNo"],
+    memFirstName: json["MemFirstName"],
+    id: json["Id"],
+    formNo: json["FormNo"],
+    amount: json["Amount"],
+    remark: json["remark"],
+    tDate: json["TDate"],
+    sts: json["Sts"],
+    arDate: json["ARDate"],
+    arRemark: json["ArRemark"],
+    userId: json["UserId"],
+    arStatus: json["ARStatus"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "IdNo": idNo,
+    "MemFirstName": memFirstName,
+    "Id": id,
+    "FormNo": formNo,
+    "Amount": amount,
+    "remark": remark,
+    "TDate": tDate,
+    "Sts": sts,
+    "ARDate": arDate,
+    "ArRemark": arRemark,
+    "UserId": userId,
+    "ARStatus": arStatus,
+  };
+}
+///PopUp_Image_model
+///
+ class PopUpImageModel {
+    int id;
+    String imageUrl;
+
+    PopUpImageModel({
+        required this.id,
+        required this.imageUrl,
+    });
+
+    factory PopUpImageModel.fromJson(Map<String, dynamic> json) => PopUpImageModel(
+        id: json["Id"],
+        imageUrl: json["ImageUrl"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "Id": id,
+        "ImageUrl": imageUrl,
+    };
+}

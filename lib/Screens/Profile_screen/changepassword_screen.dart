@@ -13,6 +13,7 @@ class ChangePasswordScreen extends StatefulWidget {
   State<ChangePasswordScreen> createState() => _ChangePasswordScreenState();
 }
 
+
 class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   final _oldPasswordController = TextEditingController();
@@ -20,7 +21,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   final _confirmPasswordController = TextEditingController();
   String? _selectedPasswordType;
   String? _storedPassword;
-
+  final AppCache cache = AppCache();
   bool _oldPasswordVisible = false;
   bool _newPasswordVisible = false;
   bool _confirmPasswordVisible = false;
@@ -61,10 +62,21 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
       final provider = Provider.of<ProviderScreen>(context, listen: false);
 
+      // Dropdown selection se password type decide karo
+      String passwordType = "";
+      if (_selectedPasswordType == "Login") {
+        passwordType = "L";
+      } else if (_selectedPasswordType == "MPIN") {
+        passwordType = "P";
+      }
+      // Yahan se formno fetch karo (SharedPreferences ya Login Data se)
+      final appCache = AppCache();
+      var formno = await cache.getUserFormNo();
+
       final response = await provider.changePassword(
-        oldPassword: _oldPasswordController.text,
+        formno: formno ?? "",
+        passwordType: passwordType,
         newPassword: _newPasswordController.text,
-        type: _selectedPasswordType ?? '',
       );
 
       if (response['Status'] == true) {
@@ -74,12 +86,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             backgroundColor: Colors.green,
           ),
         );
-       context.pushNamed(AppPages.login); // Or reset the form if you prefer
+        context.pushNamed(AppPages.login);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(response['Message'] ?? 'Failed to change password'),
-            backgroundColor: Colors.redAccent,
+            backgroundColor: Colors.greenAccent,
           ),
         );
       }
@@ -90,21 +102,28 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     final isLoading = Provider.of<ProviderScreen>(context).isLoading;
+    const primaryColor = Color(0xFF4A00E0);
+    const topGradientColor = Color(0xFF8E2DE2);
 
     return Scaffold(
       body: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset(
-              'assets/background_image.jpg',
-              fit: BoxFit.cover,
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [topGradientColor, primaryColor],
+                ),
+              ),
             ),
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 80),
-              Center(child: Image.asset('assets/logo.png', height: 50)),
+              // Center(child: Image.asset('assets/logotype.png', height: 80)),
               const SizedBox(height: 20),
               const Padding(
                 padding: EdgeInsets.only(left: 30),
@@ -145,7 +164,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                             value: _selectedPasswordType,
                             decoration: InputDecoration(
                               labelText: 'Password Type*',
-                              prefixIcon: const Icon(Icons.vpn_key, color: Colors.redAccent),
+                              prefixIcon: const Icon(Icons.vpn_key, color: primaryColor),
                               filled: true,
                               fillColor: Colors.grey.shade100,
                               enabledBorder: OutlineInputBorder(
@@ -154,7 +173,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(14),
-                                borderSide: const BorderSide(color: Colors.black, width: 1),
+                                borderSide: const BorderSide(color: primaryColor, width: 1),
                               ),
                             ),
                             validator: (value) {
@@ -165,7 +184,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                             },
                             items: const [
                               DropdownMenuItem(value: 'Login', child: Text('Login')),
-                              DropdownMenuItem(value: 'Transaction', child: Text('Transaction')),
+                              DropdownMenuItem(value: 'MPIN', child: Text('MPIN')),
                             ],
                             onChanged: (value) {
                               setState(() {
@@ -191,6 +210,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                               }
                               return null;
                             },
+                            primaryColor: primaryColor,
                           ),
                           const SizedBox(height: 20),
 
@@ -212,6 +232,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                               }
                               return null;
                             },
+                            primaryColor: primaryColor,
                           ),
                           const SizedBox(height: 20),
 
@@ -233,6 +254,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                               }
                               return null;
                             },
+                            primaryColor: primaryColor,
                           ),
 
                           const SizedBox(height: 40),
@@ -241,7 +263,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                             child: ElevatedButton(
                               onPressed: isLoading ? null : _submitForm,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.redAccent,
+                                backgroundColor: primaryColor,
                                 padding: const EdgeInsets.symmetric(vertical: 11),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(10),
@@ -275,6 +297,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     required IconData icon,
     required bool isVisible,
     required VoidCallback onToggle,
+    required Color primaryColor,
     String? Function(String?)? validator,
   }) {
     return TextFormField(
@@ -283,7 +306,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       validator: validator,
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: Icon(icon, color: Colors.redAccent),
+        prefixIcon: Icon(icon, color: primaryColor),
         suffixIcon: IconButton(
           icon: Icon(
             isVisible ? Icons.visibility : Icons.visibility_off,
@@ -299,7 +322,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Colors.black, width: 1),
+          borderSide: BorderSide(color: primaryColor, width: 1),
         ),
       ),
     );

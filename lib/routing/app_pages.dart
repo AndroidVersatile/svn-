@@ -43,6 +43,7 @@ class AppPages {
   static const String walletscreen ="/walletscreen";
   static const String swalletscreen ="/swalletscreen";
   static const String rechargesuccessscreen ="/rechargesuccessscreen";
+  static const String changePassword ="/changePassword";
   static const String fundRequest ="/fundRequest";
   static const String fundReport ="/fundReport";
   static const String fundTransfer ="/fundTransfer";
