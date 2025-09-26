@@ -1102,7 +1102,7 @@ class ProviderScreen extends ChangeNotifier {
       print(requestData);
 
       final response = await _apiClient.dio.post(
-        "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx",
+        "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=fundrequest",
         data: requestData, // Pass the Map directly
       );
 
