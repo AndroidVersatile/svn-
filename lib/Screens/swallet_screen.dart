@@ -51,7 +51,7 @@ class _SwalletScreenState extends State<SwalletScreen> {
 
     // Correct API endpoint for wallet transactions
     const String apiUrl =
-        'https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=swalletreport';
+        'https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=swalletreport';
     final appCache = AppCache();
     String? formNo = await appCache.getUserFormNo();
 

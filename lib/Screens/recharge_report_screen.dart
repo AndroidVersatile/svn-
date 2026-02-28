@@ -48,7 +48,7 @@ class _RechargeReportScreenState extends State<RechargeReportScreen> {
     });
 
     const String apiUrl =
-        'https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=walletreport';
+        'https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=walletreport';
     final appCache = AppCache();
     String? formNo = await appCache.getUserFormNo();
 

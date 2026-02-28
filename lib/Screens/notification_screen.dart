@@ -9,7 +9,7 @@ import '../models/user_model.dart';
 
 // Function to fetch the notifications from the API.
 Future<List<NotificationModel>> fetchNotifications() async {
-  final response = await http.get(Uri.parse('https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=notification'));
+  final response = await http.get(Uri.parse('https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=notification'));
 
   // Print the raw JSON response for debugging
   print("API Response Body:");

@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<List<HomeBannerModel>> fetchBanners() async {
     final url = Uri.parse(
-        "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=banner");
+        "https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=banner");
     final response = await http.get(url);
 
     if (response.statusCode == 200) {

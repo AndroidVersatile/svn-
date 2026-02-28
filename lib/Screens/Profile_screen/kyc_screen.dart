@@ -42,7 +42,6 @@ class _KycUpdateScreenState extends State<KycUpdateScreen> with SingleTickerProv
             Tab(text: 'Aadhar'),
             Tab(text: 'PAN Card'),
             Tab(text: 'Other Document'),
-
           ],
           labelColor: Colors.black,
           unselectedLabelColor: Colors.grey,

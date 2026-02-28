@@ -102,16 +102,41 @@ class _RechargePlanScreenState extends State<RechargePlanScreen>
     }
   }
 
+  // Future<void> _fetchPlans() async {
+  //   final provider = context.read<ProviderScreen>();
+  //   setState(() {
+  //     _isLoading = true;
+  //   });
+  //   await provider.getOperatorDetails(_mobileNumber);
+  //   final operatorDetails = provider.operatorDetails;
+
+  //   if (operatorDetails != null) {
+  //     await provider.getRechargePlans(_mobileNumber);
+  //     if (provider.rechargePlanList.isNotEmpty) {
+  //       _initializeTabController(provider.rechargePlanList);
+  //     } else {
+  //       _tabController?.dispose();
+  //       _tabController = null;
+  //     }
+  //   } else {
+  //     _tabController?.dispose();
+  //     _tabController = null;
+  //   }
+  //   setState(() {
+  //     _isLoading = false;
+  //   });
+  // }
   Future<void> _fetchPlans() async {
     final provider = context.read<ProviderScreen>();
-    setState(() {
-      _isLoading = true;
-    });
+    setState(() => _isLoading = true);
+
     await provider.getOperatorDetails(_mobileNumber);
     final operatorDetails = provider.operatorDetails;
 
     if (operatorDetails != null) {
+      // ✅ state_id 0 ho tab bhi plans fetch karo
       await provider.getRechargePlans(_mobileNumber);
+
       if (provider.rechargePlanList.isNotEmpty) {
         _initializeTabController(provider.rechargePlanList);
       } else {
@@ -122,9 +147,8 @@ class _RechargePlanScreenState extends State<RechargePlanScreen>
       _tabController?.dispose();
       _tabController = null;
     }
-    setState(() {
-      _isLoading = false;
-    });
+
+    setState(() => _isLoading = false);
   }
 
   void _initializeTabController(List<RechargePlan> plans) {
@@ -385,11 +409,13 @@ class _RechargePlanScreenState extends State<RechargePlanScreen>
                 ),
             ],
           ),
+          // _buildMobileNumberAndOperatorSection mein
           if (isNumberValid && operatorDetails != null)
             Padding(
               padding: const EdgeInsets.only(top: 4.0, left: 10.0),
               child: Text(
-                operatorDetails['stateName'] ?? '',
+                // ✅ 'circle' ya 'stateName' dono try karo
+                operatorDetails['circle'] ?? operatorDetails['stateName'] ?? '',
                 style: const TextStyle(
                   color: Colors.white70,
                   fontSize: 14,
@@ -1237,7 +1263,6 @@ class RechargePlanScreenSecond extends StatefulWidget {
 //   }
 // }
 
-
 class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
     with TickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   TabController? controller;
@@ -1373,70 +1398,59 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                   onPressed: isLoading
                       ? null
                       : () async {
-                    if (formKey.currentState == null || !formKey.currentState!.validate()) {
-                      return;
-                    }
+                          if (formKey.currentState == null ||
+                              !formKey.currentState!.validate()) {
+                            return;
+                          }
 
-                    if (operator == null || circle == null) {
-                      ErrorUtils.showSimpleInfoDialog(context,
-                          message:
-                          'Please select an operator and a circle.');
-                      return;
-                    }
+                          // ✅ Sirf number validate karo, operator/circle optional rakho
+                          if (number.isEmpty || number.length != 10) {
+                            ErrorUtils.showSimpleInfoDialog(context,
+                                message:
+                                    'Please enter a valid 10-digit mobile number.');
+                            return;
+                          }
 
-                    setState(() {
-                      isLoading = true;
-                    });
+                          setState(() => isLoading = true);
 
-                    var res = await provider.getRechargePlan(
-                      number: number,
-                      operatorId: operator!.operatorCode.toString(),
-                      stateId: circle!.stateId.toString(),
-                    );
+                          // ✅ operator aur circle ki value lo - null hogi toh default use karo
+                          final operatorId =
+                              operator?.operatorCode?.toString() ?? '0';
+                          final stateId = circle?.stateId?.toString() ?? '0';
 
-                    setState(() {
-                      isLoading = false;
-                    });
+                          var res = await provider.getRechargePlan(
+                            number: number,
+                            operatorId: operatorId,
+                            stateId: stateId,
+                          );
 
-                    if (res != null && res['status'] == 'false') {
-                      ErrorUtils.showSimpleInfoDialog(context,
-                          message: res['message']);
-                    } else {
-                      // --- START: Added logic for your request ---
-                      // If the API call was successful but returned no plans,
-                      // navigate to the next screen immediately.
-                      if (provider.rechargeTabList.isEmpty) {
-                        try {
-                          // Pass a default amount since no plan was selected
-                          amount = '0';
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  RechargeDetailScreenSecond(
+                          setState(() => isLoading = false);
+
+                          if (res != null && res['status'] == 'false') {
+                            ErrorUtils.showSimpleInfoDialog(context,
+                                message: res['message']);
+                          } else {
+                            if (provider.rechargeTabList.isEmpty) {
+                              amount = '0';
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      RechargeDetailScreenSecond(
                                     operator: operator!,
-                                    circle: circle!.stateName,
+                                    circle: circle?.stateName ?? '',
                                     amount: amount,
                                     mobile: number,
                                   ),
-                            ),
-                          );
-                        } catch (e, st) {
-                          print('Error navigating to RechargeDetailScreen: $e');
-                          print(st);
-                          ScaffoldMessenger.of(context)
-                              .showSnackBar(
-                            SnackBar(
-                                content: Text("Something went wrong: $e")),
-                          );
-                        }
-                      } else {
-                        // If plans were found, update the UI to show them.
-                        setState(() {});
-                      }
-                      // --- END: Added logic for your request ---
-                    }
-                  },
+                                ),
+                              );
+                            } else {
+                              setState(() {});
+                            }
+
+                            // --- END: Added logic for your request ---
+                          }
+                        },
                   text: isLoading ? 'Please Wait...' : 'Get Recharge Plan',
                 ),
               ),
@@ -1452,7 +1466,7 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                       fillColor: Colors.white,
                       prefixIcon: const Icon(Icons.search),
                       contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16),
+                          const EdgeInsets.symmetric(horizontal: 16),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(25),
                         borderSide: const BorderSide(color: Colors.grey),
@@ -1497,11 +1511,11 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                     children: provider.rechargeTabList.map((tab) {
                       final plans = provider.filteredRechargePlanList
                           .where((plan) =>
-                      (plan.desc.toLowerCase().contains(searchQuery) ||
-                          plan.rs
-                              .toString()
-                              .toLowerCase()
-                              .contains(searchQuery)))
+                              (plan.desc.toLowerCase().contains(searchQuery) ||
+                                  plan.rs
+                                      .toString()
+                                      .toLowerCase()
+                                      .contains(searchQuery)))
                           .toList();
 
                       return ListView.builder(
@@ -1514,7 +1528,7 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius:
-                              BorderRadius.circular(AppTheme.radius),
+                                  BorderRadius.circular(AppTheme.radius),
                               boxShadow: const [
                                 BoxShadow(
                                   blurRadius: 4,
@@ -1527,7 +1541,7 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                               children: [
                                 Row(
                                   mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       '\u{20B9}${plan.rs}',
@@ -1535,8 +1549,8 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                                           .textTheme
                                           .titleMedium
                                           ?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                     Column(
                                       children: [
@@ -1546,8 +1560,8 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                                               .textTheme
                                               .labelMedium
                                               ?.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                         ),
                                         const Text(
                                           'Validity',
@@ -1578,7 +1592,7 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                                             vertical: 2.0),
                                         child: Row(
                                           crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               '${index + 1}.',
@@ -1604,7 +1618,7 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                                 AppTheme.verticalSpacing(),
                                 Row(
                                   mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Padding(
                                       padding: const EdgeInsets.only(top: 8.0),
@@ -1613,8 +1627,12 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                                       alignment: Alignment.topRight,
                                       child: GestureDetector(
                                         onTap: () async {
-                                          if (operator == null || circle == null) {
-                                            ErrorUtils.showSimpleInfoDialog(context, message: 'Please select an operator and a circle before proceeding.');
+                                          if (operator == null ||
+                                              circle == null) {
+                                            ErrorUtils.showSimpleInfoDialog(
+                                                context,
+                                                message:
+                                                    'Please select an operator and a circle before proceeding.');
                                             return;
                                           }
 
@@ -1626,11 +1644,11 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                                               MaterialPageRoute(
                                                 builder: (context) =>
                                                     RechargeDetailScreenSecond(
-                                                      operator: operator!,
-                                                      circle: circle!.stateName,
-                                                      amount: amount,
-                                                      mobile: number,
-                                                    ),
+                                                  operator: operator!,
+                                                  circle: circle!.stateName,
+                                                  amount: amount,
+                                                  mobile: number,
+                                                ),
                                               ),
                                             );
                                           } catch (e, st) {
@@ -1658,7 +1676,7 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
                                               end: Alignment.bottomRight,
                                             ),
                                             borderRadius:
-                                            BorderRadius.circular(7.0),
+                                                BorderRadius.circular(7.0),
                                           ),
                                           child: const Text(
                                             'Recharge',

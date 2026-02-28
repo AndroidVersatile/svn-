@@ -51,7 +51,7 @@ class _FundReportScreenState extends State<FundReportScreen> {
     });
 
     const String apiUrl =
-        'https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=fundrequestreport';
+        'https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=fundrequestreport';
     final appCache = AppCache();
     String? formNo = await appCache.getUserFormNo();
 
@@ -246,12 +246,12 @@ class _FundReportScreenState extends State<FundReportScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'Fund Report Screen',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         flexibleSpace: Container(
-          decoration: const BoxDecoration(
+          decoration:  BoxDecoration(
             gradient: LinearGradient(
               colors: [
                 Color(0xFF8E2DE2),

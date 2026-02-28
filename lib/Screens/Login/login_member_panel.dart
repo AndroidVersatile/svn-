@@ -1,10 +1,12 @@
 
 import 'dart:convert';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uonly_app/constants/app_cache.dart';
 import '../../providers/loginProvider.dart';
 import '../../routing/app_pages.dart';
 
@@ -22,57 +24,69 @@ class _LoginMemberPanelScreenState extends State<LoginMemberPanelScreen> {
   String encodeBase64(String value) {
     return base64.encode(utf8.encode(value));
   }
+Future<void> _handleLogin() async {
+  if (!_formKey.currentState!.validate()) return;
 
+  String userId = _userIdController.text.trim();
+  String password = _passwordController.text.trim();
 
-  Future<void> _handleLogin() async {
-    if (_formKey.currentState!.validate()) {
-      String userId = _userIdController.text.trim();
-      String password = _passwordController.text.trim();
+  final loginProvider = Provider.of<ProviderScreen>(context, listen: false);
 
-      try {
-        final response = await http.get(
-          Uri.parse(
-            "https://olcweb.net/oksekharidoAPI/api/Home/getMemberDashboardLink"
-                "?Username=$userId&Password=$password",
-          ),
-          headers: {'Content-Type': 'application/json'},
-        );
+  try {
+    final result = await loginProvider.loginUser(userId, password);
 
+    if (result['Status']?.toString().toLowerCase() == 'true') {
+      
+      // ✅ Block check
+      final userData = result['Data'][0];
+      final String isBlock = userData['IsBlock']?.toString() ?? "N";
+      final String isUnAuth = userData['IsUnAuthorized']?.toString() ?? "N";
 
-        if (response.statusCode == 200) {
-          final data = json.decode(response.body);
-
-          if (data['Success'] == true && data['data'] != null) {
-            final String rawUrl = data['data'];
-            final String cleanUrl = rawUrl.replaceAll('"', '');
-
-            // ✅ Save credentials
-            final prefs = await SharedPreferences.getInstance();
-            await prefs.setString("user_id", userId);
-            await prefs.setString("password", password);
-
-            // ✅ Navigate to WebView screen
-            context.pushNamed(AppPages.webviewScreen, extra: cleanUrl);
-          } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(data['StatusMessage'] ?? "Login failed")),
-            );
-          }
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("Error ${response.statusCode}: ${response.reasonPhrase}")),
-          );
-        }
-      } catch (e) {
-        print("Login error: $e");
+      if (isBlock == "Y") {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Login failed. Please try again.")),
+          SnackBar(content: Text("Your account is blocked. Contact support.")),
         );
+        return;
       }
+
+      if (isUnAuth == "Y") {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Unauthorized access.")),
+        );
+        return;
+      }
+
+      // ✅ Credentials save
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString("user_id", userId);
+      await prefs.setString("password", password);
+
+    final String idNo = userData['IdNo']?.toString() ?? "";
+final String passw = userData['Passw']?.toString() ?? "";
+
+// ✅ URL encode karo special characters ke liye (@ etc.)
+final String encodedPass = Uri.encodeComponent(passw);
+final String encodedId = Uri.encodeComponent(idNo);
+
+final String dashboardUrl =
+    "https://mysvn.in/Dashboard/API/RechargeAPI.aspx"
+    "?Username=$encodedId&Password=$encodedPass";
+
+print("Dashboard URL: $dashboardUrl"); // debug ke liye
+context.pushNamed(AppPages.webviewScreen, extra: dashboardUrl);
+
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(result['Message'] ?? "Login failed")),
+      );
     }
+  } catch (e) {
+    print("Panel Login error: $e");
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Login failed. Please try again.")),
+    );
   }
-
-
+}
   @override
   Widget build(BuildContext context) {
     final loginProvider = Provider.of<ProviderScreen>(context);
@@ -97,12 +111,13 @@ class _LoginMemberPanelScreenState extends State<LoginMemberPanelScreen> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: heightScale(200)),
+              SizedBox(height: heightScale(220)),
               Padding(
                 padding: EdgeInsets.only(left: widthScale(30)),
                 child: Text("Welcome\nBack",
                   style: TextStyle(fontSize: fontScale(34), fontWeight: FontWeight.bold,
-                    color: Colors.white, letterSpacing: 0.1,),
+                    color: Colors.white.withOpacity(0.0),
+                     letterSpacing: 0.1,),
                 ),
               ),
               SizedBox(height: heightScale(20)),

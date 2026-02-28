@@ -39,13 +39,41 @@ class CashBackShowModel {
 
 
 
+// class RechargePlan {
+//   final String type;
+//   final String rs;
+//   final String desc;
+//   final String validity;
+//   final String data;
+//   final String? lastUpdate; // Add the new field, making it nullable
+
+//   RechargePlan({
+//     required this.type,
+//     required this.rs,
+//     required this.desc,
+//     required this.validity,
+//     required this.data,
+//     this.lastUpdate, // Include it in the constructor
+//   });
+
+//   factory RechargePlan.fromJson(Map<String, dynamic> json, String type) {
+//     return RechargePlan(
+//       type: type,
+//       rs: json['rs'].toString(),
+//       desc: json['desc'] ?? 'No description',
+//       validity: json['validity'].toString(),
+//       data: json['data']?.toString() ?? 'N/A',
+//       lastUpdate: json['last_update']?.toString(), // Parse the last_update field
+//     );
+//   }
+// }
 class RechargePlan {
   final String type;
   final String rs;
   final String desc;
   final String validity;
   final String data;
-  final String? lastUpdate; // Add the new field, making it nullable
+  final String? lastUpdate;
 
   RechargePlan({
     required this.type,
@@ -53,22 +81,20 @@ class RechargePlan {
     required this.desc,
     required this.validity,
     required this.data,
-    this.lastUpdate, // Include it in the constructor
+    this.lastUpdate,
   });
 
   factory RechargePlan.fromJson(Map<String, dynamic> json, String type) {
     return RechargePlan(
-      type: type,
-      rs: json['rs'].toString(),
-      desc: json['desc'] ?? 'No description',
-      validity: json['validity'].toString(),
+      type: type,                                      
+      rs: json['rs']?.toString() ?? '0',               
+      desc: json['desc']?.toString() ?? 'No description',
+      validity: json['validity']?.toString() ?? 'N/A',
       data: json['data']?.toString() ?? 'N/A',
-      lastUpdate: json['last_update']?.toString(), // Parse the last_update field
+      lastUpdate: json['last_update']?.toString(),
     );
   }
 }
-
-
 class DepositDetailModel {
   int formNo;
   String idNo;

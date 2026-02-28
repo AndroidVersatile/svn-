@@ -693,7 +693,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     });
 
     const String apiUrl =
-        'https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=rechargereport';
+        'https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=rechargereport';
     final appCache = AppCache();
     String? formNo = await appCache.getUserFormNo();
 

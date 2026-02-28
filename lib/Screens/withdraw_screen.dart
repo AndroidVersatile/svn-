@@ -275,7 +275,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
       };
 
       final response = await _apiClient.dio.post(
-        "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=fundwithdrawal",
+        "https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=fundwithdrawal",
         data: requestData,
       );
 
@@ -336,7 +336,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
       };
 
       final response = await _apiClient.dio.post(
-        "https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=fundwithdrawalreport",
+        "https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=fundwithdrawalreport",
         data: requestData,
       );
 

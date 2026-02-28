@@ -341,54 +341,78 @@ class _LoginScreenState extends State<LoginScreen> {
       });
     }
   }
+Future<void> _handleLogin() async {
+  if (!_formKey.currentState!.validate()) return;
 
-  Future<void> _handleLogin() async {
-    if (_formKey.currentState!.validate()) {
-      String userId = _userIdController.text.trim();
-      String password = _passwordController.text.trim();
-      final loginProvider = Provider.of<ProviderScreen>(context, listen: false);
-      final result = await loginProvider.loginUser(userId, password);
+  String userId = _userIdController.text.trim();
+  String password = _passwordController.text.trim();
+  final prefs = await SharedPreferences.getInstance();
+  final loginProvider = Provider.of<ProviderScreen>(context, listen: false);
 
-      if (result['Status'] == 'True') {
-        await AppCache().setLoggedIn(true);
-        SharedPreferences prefs = await SharedPreferences.getInstance();
-        await prefs.setString("user_id", userId);
-        await prefs.setString("password", password);
+  try {
+    // Call Provider loginUser
+    final result = await loginProvider.loginUser(userId, password);
 
-        Fluttertoast.showToast(
-          msg: result['Message'] ?? "Login Successful",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.CENTER,
-          backgroundColor: Colors.green,
-          textColor: Colors.white,
-          fontSize: 16.0,
-        );
-
-        // ✅ First time login pe popup dikhao
-        bool isPopupShown = prefs.getBool("popup_shown") ?? false;
-        if (!isPopupShown) {
-          await _fetchAndShowPopupImage();
-          prefs.setBool("popup_shown", true);
-        }
-
-        context.pushNamed(AppPages.CustomBottomNavBar);
-      } else {
-        Fluttertoast.showToast(
-          msg: result['Message'] ?? "Login failed",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.CENTER,
-          backgroundColor: Colors.red,
-          textColor: Colors.white,
-          fontSize: 16.0,
-        );
-      }
+    // Check if API returned WebView URL
+    if (result['data'] != null && result['data'].toString().isNotEmpty) {
+      final String rawUrl = result['data'];
+      final String cleanUrl = rawUrl.replaceAll('"', '');
+      await prefs.setString("user_id", userId);
+      await prefs.setString("password", password);
+      context.pushNamed(AppPages.webviewScreen, extra: cleanUrl);
+      return;
     }
-  }
 
+    // Normal login successful
+    if (result['Status']?.toString().toLowerCase() == 'true') {
+      await AppCache().setLoggedIn(true);
+      await prefs.setString("user_id", userId);
+      await prefs.setString("password", password);
+
+      Fluttertoast.showToast(
+        msg: result['Message'] ?? "Login Successful",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.CENTER,
+        backgroundColor: Colors.green,
+        textColor: Colors.white,
+        fontSize: 16.0,
+      );
+
+      // First-time popup
+      bool isPopupShown = prefs.getBool("popup_shown") ?? false;
+      if (!isPopupShown) {
+        await _fetchAndShowPopupImage();
+        await prefs.setBool("popup_shown", true);
+      }
+
+      context.pushNamed(AppPages.CustomBottomNavBar);
+    } else {
+      // Login failed
+      Fluttertoast.showToast(
+        msg: result['Message'] ?? "Login failed",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.CENTER,
+        backgroundColor: Colors.red,
+        textColor: Colors.white,
+        fontSize: 16.0,
+      );
+    }
+  } catch (e) {
+    print("Login error: $e");
+    Fluttertoast.showToast(
+      msg: "Login failed. Please try again.",
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.CENTER,
+      backgroundColor: Colors.red,
+      textColor: Colors.white,
+      fontSize: 16.0,
+    );
+  }
+}
   Future<void> _fetchAndShowPopupImage() async {
     try {
       final response = await http.post(
-        Uri.parse("https://oklifecare.com/Dashboard/API/RechargeAPI.aspx?reqtype=popup"),
+        Uri.parse("https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=popup"),
         headers: {"Content-Type": "application/json"},
       );
 
@@ -457,14 +481,14 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Image.asset(
               'assets/loginn.png',
               fit: BoxFit.cover,
-              height: height,
-              width: width,
+              // height: height,
+              // width: width,
             ),
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: heightScale(200)),
+              SizedBox(height: heightScale(220)),
               Padding(
                 padding: EdgeInsets.only(left: widthScale(30)),
                 child: Text(
@@ -472,7 +496,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextStyle(
                     fontSize: fontScale(34),
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: Colors.white.withOpacity(0.0),
                     letterSpacing: 0.1,
                   ),
                 ),

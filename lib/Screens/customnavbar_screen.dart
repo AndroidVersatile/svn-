@@ -62,7 +62,7 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
           ],
         ),
         bottomNavigationBar: BottomAppBar(
-          shape: const CircularNotchedRectangle(),
+          shape:  CircularNotchedRectangle(),
           notchMargin: 0,
           color: Colors.white,
           child: Container(

@@ -1,4 +1,4 @@
-package   com.oklife.memberpanel
+package   com.svn.enterperises
 
 import io.flutter.embedding.android.FlutterActivity
 

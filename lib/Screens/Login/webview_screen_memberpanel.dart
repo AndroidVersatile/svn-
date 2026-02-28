@@ -92,8 +92,8 @@ class _WebViewScreenState extends State<WebViewScreen> {
                   setState(() => isLoading = false);
                   final currentUrl = url?.toString() ?? '';
 
-                  if (currentUrl == 'https://shop.oklifecare.com/' ||
-                      currentUrl == 'https://shop.oklifecare.com') {
+                  if (currentUrl == 'https://mysvn.in' ||
+                      currentUrl == 'https://mysvn.in') {
                     await Future.delayed(Duration(milliseconds: 300));
                     if (context.mounted) {
                       Navigator.of(context)

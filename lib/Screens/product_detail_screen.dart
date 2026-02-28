@@ -75,8 +75,8 @@ class ProductDetailScreen extends StatelessWidget {
             const SizedBox(height: 15),
             Row(
               children: [
-                const Icon(Icons.star, color: Colors.orange, size: 20),
-                const SizedBox(width: 4),
+                 Icon(Icons.star, color: Colors.orange, size: 20),
+                 SizedBox(width: 4),
                 Text("$rating ($totalReviews reviews)"),
               ],
             ),
@@ -93,15 +93,13 @@ class ProductDetailScreen extends StatelessWidget {
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFE95168),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      padding:  EdgeInsets.symmetric(vertical: 12),
                     ),
                     icon: const Icon(Icons.shopping_cart, color: Colors.white),
                     label: const Text("Add to Cart", style: TextStyle(color: Colors.white)),
                   ),
                 ),
                 const SizedBox(width: 10),
-
-                // Buy Now Button
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: () {
