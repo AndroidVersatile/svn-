@@ -45,7 +45,6 @@ class ProviderScreen extends ChangeNotifier {
   List<RechargePlanModel> rechargePlanLists = [];
   List<RechargePlanModel> filteredRechargePlanList = [];
 
-  
   update() {
     notifyListeners();
   }
@@ -60,7 +59,7 @@ class ProviderScreen extends ChangeNotifier {
   List<RechargePlan> get rechargePlanList => _rechargePlanList;
   String _currentUserId = '';
   String get currentUserId => _currentUserId;
-List<RechargePlan> filteredRechargePlanListNew = []; // naya variable
+  List<RechargePlan> filteredRechargePlanListNew = []; // naya variable
 
   // Future<Map<String, dynamic>> loginUser(String userId, String password) async {
   //   _isLoading = true;
@@ -157,30 +156,35 @@ List<RechargePlan> filteredRechargePlanListNew = []; // naya variable
           // Store all values from API
           userFormNo = userData['FormNo']?.toString() ?? "";
           await appCache.saveUserFormNo(userFormNo);
+          print("Saved UserFormNo: ${await appCache.getUserFormNo()}");
 
           String passFromApi = userData['Passw']?.toString() ?? "";
           await appCache.saveUserPass(passFromApi);
+          print("Saved UserPass: ${await appCache.getUserPass()}");
 
           String loginPin = userData['LoginPin']?.toString() ?? "";
           await appCache.saveLoginPin(loginPin);
+          print("Saved LoginPin: ${await appCache.getLoginPin()}");
 
           _memberName = userData['MemberName']?.toString() ?? "";
           await appCache.saveMemberName(_memberName!);
+          print("Saved MemberName: ${await appCache.getMemberName()}");
 
-          // ✅ New: Store MobileNo & StateName
           String mobileNo = userData['MobileNo']?.toString() ?? "";
           await appCache.saveMobileNo(mobileNo);
+          print("Saved MobileNo: ${await appCache.getMobileNo()}");
 
           String idNo = userData['IdNo']?.toString() ?? "";
-          await appCache
-              .saveIdNo(idNo); // ✅ Correct: alag function hona chahiye
+          await appCache.saveIdNo(idNo);
+          print("Saved IdNo: ${await appCache.getIdNo()}");
 
           String stateName = userData['StateName']?.toString() ?? "";
           await appCache.saveStateName(stateName);
+          print("Saved StateName: ${await appCache.getStateName()}");
 
-          // Save userId for later use
           _currentUserId = userId;
           await appCache.saveUserId(userId);
+          print("Saved UserId: ${await appCache.getUserId()}");
         } else {
           _errorMessage = data["Message"] ?? "Login failed";
         }
@@ -310,13 +314,14 @@ List<RechargePlan> filteredRechargePlanListNew = []; // naya variable
         print("Wallet Balance API Response: $data"); // Console print
 
         if (data['Status'] == 'True' && data['Data'] != null) {
+          // ✅ Make sure these field names EXACTLY match your API response keys
           final balance = double.tryParse(
-                data['Data'][0]['Balance'].toString(),
+                data['Data'][0]['Balance'].toString(), // E-Wallet
               ) ??
               0.0;
 
           final swallet = double.tryParse(
-                data['Data'][0]['SWallet'].toString(),
+                data['Data'][0]['SWallet'].toString(), // S-Wallet
               ) ??
               0.0;
 
@@ -443,34 +448,96 @@ List<RechargePlan> filteredRechargePlanListNew = []; // naya variable
     }
   }
 
-  Future<dynamic> getMobileCircle() async {
+//   Future<void> getMobileCircle() async {
+//   _isLoading = true;
+//   notifyListeners();
+
+//   try {
+//     final response = await _apiClient.dio.get(
+//       'https://mysvn.in/Dashboard/API/RechargeAPI.aspx?api_token=$_apiKey',
+//     );
+
+//     print('Status Code: ${response.statusCode}');
+//     print('Raw Response: ${response.data}');
+
+//     var data = response.data is String
+//         ? json.decode(response.data)
+//         : response.data;
+
+//     // Capitalization match karo
+//     if (response.statusCode == 200 && data['Status'] == 'True') {
+//       var stateData = data['Data']; // Capital D
+//       circleList = List<CircleModel>.from(
+//           stateData.map((e) => CircleModel.fromJson(e)));
+
+//       print('Fetched Circle List: $circleList');
+//     } else {
+//       print('API returned false or empty: ${data['Message']}');
+//     }
+//   } catch (e) {
+//     print('Error fetching mobile circles: $e');
+//   } finally {
+//     _isLoading = false;
+//     notifyListeners();
+//   }
+// }
+
+  Future<void> getMobileCircle() async {
     _isLoading = true;
     notifyListeners();
 
-    try {
-      final response = await _apiClient.dio.get(
-        ' https://auth.scrizapay.in/api/plan/v1/prepaid-plan2/api_token=iy0NmPGwYCkFhBFZwSLVzZILeXkaeGK2hNJrzlaZNaDCSCMJYWWuaDVQGgV8',
-      );
-
-      print('API Response Status: ${response.statusCode}');
-      print('API Response Data: ${response.data}');
-      if (response.statusCode == 200 && response.data['success'] == true) {
-        var data = response.data['data'];
-        circleList = List<CircleModel>.from(data.map((e) {
-          return CircleModel.fromJson(e);
-        }));
-
-        print('Fetched Circle List: $circleList');
-        print('API Second Response Status: ${response.statusCode}');
-        print('API  Second Response Data: ${response.data}');
-      }
-    } catch (e) {
-      print('Error fetching mobile circles: $e');
-    }
+    // ✅ Hardcoded Indian telecom circles - API ki zarurat nahi
+    circleList = [
+      CircleModel(stateId: 1, stateName: 'Andhra Pradesh'),
+      CircleModel(stateId: 2, stateName: 'Assam'),
+      CircleModel(stateId: 3, stateName: 'Bihar'),
+      CircleModel(stateId: 4, stateName: 'Delhi'),
+      CircleModel(stateId: 5, stateName: 'Gujarat'),
+      CircleModel(stateId: 6, stateName: 'Haryana'),
+      CircleModel(stateId: 7, stateName: 'Himachal Pradesh'),
+      CircleModel(stateId: 8, stateName: 'Jammu & Kashmir'),
+      CircleModel(stateId: 9, stateName: 'Karnataka'),
+      CircleModel(stateId: 10, stateName: 'Kerala'),
+      CircleModel(stateId: 11, stateName: 'Kolkata'),
+      CircleModel(stateId: 12, stateName: 'Madhya Pradesh'),
+      CircleModel(stateId: 13, stateName: 'Maharashtra'),
+      CircleModel(stateId: 14, stateName: 'Mumbai'),
+      CircleModel(stateId: 15, stateName: 'North East'),
+      CircleModel(stateId: 16, stateName: 'Odisha'),
+      CircleModel(stateId: 17, stateName: 'Punjab'),
+      CircleModel(stateId: 18, stateName: 'Rajasthan'),
+      CircleModel(stateId: 19, stateName: 'Tamil Nadu'),
+      CircleModel(stateId: 20, stateName: 'uttarakhand'),
+      CircleModel(stateId: 21, stateName: 'Uttar Pradesh'),
+      CircleModel(stateId: 22, stateName: 'West Bengal'),
+    ];
 
     _isLoading = false;
     notifyListeners();
-    return null;
+  }
+
+// ✅ ScrizaPay operator name → apna OperatorCode resolve karna
+  String resolveOperatorCode(String scrizaOperatorName) {
+    final name = scrizaOperatorName.toLowerCase().trim();
+
+    try {
+      final matched = operatorModel.firstWhere((op) {
+        final opName = op.operatorName.toLowerCase().trim();
+        // VI special case
+        if (name.contains('vi ') || name == 'vi') {
+          return opName.contains('vi') || opName.contains('vodafone');
+        }
+        // Baaki sab — pehle word match karo
+        final shortName = name.split(' ').first;
+        return opName.contains(shortName) || shortName.contains(opName);
+      });
+      print(
+          '✅ resolveOperatorCode: "$scrizaOperatorName" → ${matched.operatorCode}');
+      return matched.operatorCode?.toString() ?? '';
+    } catch (_) {
+      print('⚠️ resolveOperatorCode: No match for "$scrizaOperatorName"');
+      return '';
+    }
   }
 
   Future<Map<String, dynamic>> prepaidRecharge({
@@ -661,57 +728,59 @@ List<RechargePlan> filteredRechargePlanListNew = []; // naya variable
 
   // ✅ getOperatorDetails() - ScrizaPay API
 
- // ✅ getOperatorDetails() - ScrizaPay API
-Future<void> getOperatorDetails(String mobileNumber) async {
-  _operatorDetails = null;
-  _rechargePlanList = [];
-  notifyListeners();
+  // ✅ getOperatorDetails() - ScrizaPay API
 
-  const String url = 'https://auth.scrizapay.in/api/plan/v1/find-operator';
+  Future<void> getOperatorDetails(String mobileNumber) async {
+    _operatorDetails = null;
+    _rechargePlanList = [];
+    notifyListeners();
 
-  try {
-    print('Calling Operator API: $url');
+    const String url = 'https://auth.scrizapay.in/api/plan/v1/find-operator';
 
-    var request = http.MultipartRequest('POST', Uri.parse(url));
-    request.fields['api_token']     = _apiKey;
-    request.fields['mobile_number'] = mobileNumber;
+    try {
+      print('Calling Operator API: $url');
 
-    var streamedResponse = await request.send();
-    var response = await http.Response.fromStream(streamedResponse);
+      var request = http.MultipartRequest('POST', Uri.parse(url));
+      request.fields['api_token'] = _apiKey;
+      request.fields['mobile_number'] = mobileNumber;
 
-    print('Response Status Code: ${response.statusCode}');
-    print('Full Operator Response: ${response.body}');
+      var streamedResponse = await request.send();
+      var response = await http.Response.fromStream(streamedResponse);
 
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> responseData = json.decode(response.body);
+      print('Response Status Code: ${response.statusCode}');
+      print('Full Operator Response: ${response.body}');
 
-      // ✅ 'status' == 'success' aur 'details'
-      if (responseData['status'] == 'success' && responseData['details'] != null) {
-        final data = responseData['details'];
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
 
-        _operatorDetails = {
-          'operatorName': data['provider_name']?.toString() ?? 'Unknown',
-          'circle':       data['state_name']?.toString()    ?? 'Unknown',
-          'operatorId':   data['provider_id']?.toString()   ?? '',
-          'stateId':      data['state_id']?.toString()      ?? '',
-        };
+        // ✅ 'status' == 'success' aur 'details'
+        if (responseData['status'] == 'success' &&
+            responseData['details'] != null) {
+          final data = responseData['details'];
 
-        print('Operator Found: $_operatorDetails');
+          _operatorDetails = {
+            'operatorName': data['provider_name']?.toString() ?? 'Unknown',
+            'circle': data['state_name']?.toString() ?? 'Unknown',
+            'operatorId': data['provider_id']?.toString() ?? '',
+            'stateId': data['state_id']?.toString() ?? '',
+          };
+
+          print('Operator Found: $_operatorDetails');
+        } else {
+          print('API Error: ${responseData['message']}');
+          _operatorDetails = null;
+        }
       } else {
-        print('API Error: ${responseData['message']}');
+        print('API Failed: ${response.statusCode}');
         _operatorDetails = null;
       }
-    } else {
-      print('API Failed: ${response.statusCode}');
+    } catch (e) {
+      print('Error fetching operator: $e');
       _operatorDetails = null;
     }
-  } catch (e) {
-    print('Error fetching operator: $e');
-    _operatorDetails = null;
-  }
 
-  notifyListeners();
-}
+    notifyListeners();
+  }
 
 // Future<void> getRechargePlans(String mobileNumber) async {
 //   if (_operatorDetails == null) {
@@ -801,172 +870,174 @@ Future<void> getOperatorDetails(String mobileNumber) async {
 //   notifyListeners();
 // }
 
+  Future<void> getRechargePlans(String mobileNumber) async {
+    if (_operatorDetails == null) {
+      print('Cannot fetch plans: operator details are null.');
+      return;
+    }
 
-Future<void> getRechargePlans(String mobileNumber) async {
-  if (_operatorDetails == null) {
-    print('Cannot fetch plans: operator details are null.');
-    return;
-  }
+    _rechargePlanList = [];
+    notifyListeners();
 
-  _rechargePlanList = [];
-  notifyListeners();
+    const String url = 'https://auth.scrizapay.in/api/plan/v1/prepaid-plan2';
 
-  const String url = 'https://auth.scrizapay.in/api/plan/v1/prepaid-plan2';
+    try {
+      print('Calling Plans API: $url');
 
-  try {
-    print('Calling Plans API: $url');
+      final providerId = _operatorDetails!['operatorId'] ?? '';
+      final stateId = _operatorDetails!['stateId'] ?? '0';
 
-    final providerId = _operatorDetails!['operatorId'] ?? '';
-    final stateId    = _operatorDetails!['stateId']    ?? '0';
+      // ✅ state_id 0 hai toh bhi try karo - ScrizaPay handle karta hai
+      var request = http.MultipartRequest('POST', Uri.parse(url));
+      request.fields['api_token'] = _apiKey;
+      request.fields['provider_id'] = providerId;
+      request.fields['state_id'] = stateId;
 
-    // ✅ state_id 0 hai toh bhi try karo - ScrizaPay handle karta hai
-    var request = http.MultipartRequest('POST', Uri.parse(url));
-    request.fields['api_token']   = _apiKey;
-    request.fields['provider_id'] = providerId;
-    request.fields['state_id']    = stateId;
+      print('Request Fields: provider_id=$providerId, state_id=$stateId');
 
-    print('Request Fields: provider_id=$providerId, state_id=$stateId');
+      var streamedResponse = await request.send();
+      var response = await http.Response.fromStream(streamedResponse);
 
-    var streamedResponse = await request.send();
-    var response = await http.Response.fromStream(streamedResponse);
+      print('Plans API Status Code: ${response.statusCode}');
+      print('Plans API Full Response: ${response.body}');
 
-    print('Plans API Status Code: ${response.statusCode}');
-    print('Plans API Full Response: ${response.body}');
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
 
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> responseData = json.decode(response.body);
+        if (responseData['status'] == 'success') {
+          final List<RechargePlan> plans = [];
 
-      if (responseData['status'] == 'success') {
-        final List<RechargePlan> plans = [];
-
-        // ✅ Dynamically saari list keys parse karo
-        responseData.forEach((key, value) {
-          if (value is List && key != 'status' && key != 'message') {
-            for (var plan in value) {
-              if (plan is Map<String, dynamic>) {
-                plans.add(RechargePlan.fromJson(plan, key));
+          // ✅ Dynamically saari list keys parse karo
+          responseData.forEach((key, value) {
+            if (value is List && key != 'status' && key != 'message') {
+              for (var plan in value) {
+                if (plan is Map<String, dynamic>) {
+                  plans.add(RechargePlan.fromJson(plan, key));
+                }
               }
             }
+          });
+
+          _rechargePlanList = plans;
+          rechargeTabList =
+              _rechargePlanList.map((p) => p.type).toSet().toList();
+
+          if (rechargeTabList.isNotEmpty) {
+            filterRechargePlanList(rechargeTabList.first);
+          } else {
+            filteredRechargePlanListNew = [];
           }
-        });
+
+          print(
+              'Successfully fetched ${plans.length} plans. Tabs: $rechargeTabList');
+        } else {
+          print('Plans API Error: ${responseData['message']}');
+          _rechargePlanList = [];
+          filteredRechargePlanListNew = [];
+        }
+      } else {
+        print('Plans API Failed: ${response.statusCode}');
+        _rechargePlanList = [];
+        filteredRechargePlanListNew = [];
+      }
+    } catch (e) {
+      print('Error fetching recharge plans: $e');
+      _rechargePlanList = [];
+      filteredRechargePlanListNew = [];
+    }
+
+    notifyListeners();
+  }
+
+// ✅ filterRechargePlanList()
+  void filterRechargePlanList(String tab) {
+    filteredRechargePlanListNew =
+        _rechargePlanList.where((plan) => plan.type == tab).toList();
+    notifyListeners();
+  }
+
+// ✅ getRechargePlan() - Dio version (fixed)
+  Future<dynamic> getRechargePlan({
+    required String number,
+    required String operatorId,
+    required String stateId,
+  }) async {
+    _isLoading = true;
+    notifyListeners();
+
+    const String url = 'https://auth.scrizapay.in/api/plan/v1/prepaid-plan2';
+
+    try {
+      final formData = FormData.fromMap({
+        'api_token': _apiKey,
+        'provider_id': operatorId,
+        'state_id': stateId,
+      });
+
+      print('Calling Plans API (Dio): $url');
+
+      // ✅ Fix: _apiClient.dio.post() - dio correctly use ho raha hai
+      final response = await _apiClient.dio.post(url, data: formData);
+
+      print('Dio API Response: ${response.data}');
+
+      final Map<String, dynamic> responseData =
+          response.data is String ? json.decode(response.data) : response.data;
+
+      if (response.statusCode == 200 && responseData['Status'] == true) {
+        final dynamic rawData = responseData['Data'];
+        final List<RechargePlan> plans = [];
+
+        if (rawData is List) {
+          for (var plan in rawData) {
+            plans.add(RechargePlan.fromJson(
+                plan, plan['category']?.toString() ?? 'All'));
+          }
+        } else if (rawData is Map) {
+          rawData.forEach((category, planList) {
+            if (planList is List) {
+              for (var plan in planList) {
+                plans.add(RechargePlan.fromJson(plan, category));
+              }
+            }
+          });
+        }
 
         _rechargePlanList = plans;
-        rechargeTabList = _rechargePlanList.map((p) => p.type).toSet().toList();
+        rechargeTabList =
+            _rechargePlanList.map((plan) => plan.type).toSet().toList();
 
         if (rechargeTabList.isNotEmpty) {
           filterRechargePlanList(rechargeTabList.first);
         } else {
+          // ✅ Fix: filteredRechargePlanListNew use karo
           filteredRechargePlanListNew = [];
         }
 
-        print('Successfully fetched ${plans.length} plans. Tabs: $rechargeTabList');
-      } else {
-        print('Plans API Error: ${responseData['message']}');
-        _rechargePlanList = [];
-        filteredRechargePlanListNew = [];
+        notifyListeners();
+        return responseData;
       }
-    } else {
-      print('Plans API Failed: ${response.statusCode}');
-      _rechargePlanList = [];
-      filteredRechargePlanListNew = [];
-    }
-  } catch (e) {
-    print('Error fetching recharge plans: $e');
-    _rechargePlanList = [];
-    filteredRechargePlanListNew = [];
-  }
-
-  notifyListeners();
-}
-// ✅ filterRechargePlanList()
-void filterRechargePlanList(String tab) {
-  filteredRechargePlanListNew =
-      _rechargePlanList.where((plan) => plan.type == tab).toList();
-  notifyListeners();
-}
-
-// ✅ getRechargePlan() - Dio version (fixed)
-Future<dynamic> getRechargePlan({
-  required String number,
-  required String operatorId,
-  required String stateId,
-}) async {
-  _isLoading = true;
-  notifyListeners();
-
-  const String url = 'https://auth.scrizapay.in/api/plan/v1/prepaid-plan2';
-
-  try {
-    final formData = FormData.fromMap({
-      'api_token':   _apiKey,
-      'provider_id': operatorId,
-      'state_id':    stateId,
-    });
-
-    print('Calling Plans API (Dio): $url');
-
-    // ✅ Fix: _apiClient.dio.post() - dio correctly use ho raha hai
-    final response = await _apiClient.dio.post(url, data: formData);
-
-    print('Dio API Response: ${response.data}');
-
-    final Map<String, dynamic> responseData =
-        response.data is String ? json.decode(response.data) : response.data;
-
-    if (response.statusCode == 200 && responseData['Status'] == true) {
-      final dynamic rawData = responseData['Data'];
-      final List<RechargePlan> plans = [];
-
-      if (rawData is List) {
-        for (var plan in rawData) {
-          plans.add(RechargePlan.fromJson(
-              plan, plan['category']?.toString() ?? 'All'));
-        }
-      } else if (rawData is Map) {
-        rawData.forEach((category, planList) {
-          if (planList is List) {
-            for (var plan in planList) {
-              plans.add(RechargePlan.fromJson(plan, category));
-            }
-          }
-        });
-      }
-
-      _rechargePlanList = plans;
-      rechargeTabList =
-          _rechargePlanList.map((plan) => plan.type).toSet().toList();
-
-      if (rechargeTabList.isNotEmpty) {
-        filterRechargePlanList(rechargeTabList.first);
-      } else {
-        // ✅ Fix: filteredRechargePlanListNew use karo
-        filteredRechargePlanListNew = [];
-      }
-
+    } on DioError catch (e) {
+      print('Dio Error: ${e.response?.data}');
+      if (e.response != null) return e.response!.data;
+    } catch (e) {
+      print('Error: $e');
+    } finally {
+      _isLoading = false;
       notifyListeners();
-      return responseData;
     }
-  } on DioError catch (e) {
-    print('Dio Error: ${e.response?.data}');
-    if (e.response != null) return e.response!.data;
-  } catch (e) {
-    print('Error: $e');
-  } finally {
-    _isLoading = false;
-    notifyListeners();
-  }
 
-  return null;
-}
+    return null;
+  }
 
 // ✅ clearPlansAndOperator()
-void clearPlansAndOperator() {
-  _operatorDetails = null;
-  _rechargePlanList = [];
-  filteredRechargePlanListNew = [];
-  rechargeTabList = [];
-  notifyListeners();
-}
+  void clearPlansAndOperator() {
+    _operatorDetails = null;
+    _rechargePlanList = [];
+    filteredRechargePlanListNew = [];
+    rechargeTabList = [];
+    notifyListeners();
+  }
 
   List<CashbackModel> cashback = List.empty(growable: true);
 
@@ -1372,6 +1443,7 @@ void clearPlansAndOperator() {
       print("User ID (FormNo): $formno");
 
       // Create the JSON data to be sent with the file
+
       final requestData = {
         'request': [
           {
@@ -1387,9 +1459,12 @@ void clearPlansAndOperator() {
       print(requestData);
 
       // Fix: Pass the URL directly as a String instead of parsing it to a Uri
+
       final response = await _apiClient.dio.post(
         "https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=fundtransfer",
-        data: requestData, // Pass the Map directly
+        data: requestData,
+
+        // Pass the Map directly
       );
 
       print("Raw API Response: ${response.data}");
@@ -1432,10 +1507,12 @@ void clearPlansAndOperator() {
       _isLoading = true;
 
       // Retrieve user ID
+
       var formno = await cache.getUserFormNo();
       print("User ID (FormNo): $formno");
 
       // Create the JSON data to be sent with the file
+
       final requestData = {
         'request': [
           {
@@ -1450,9 +1527,12 @@ void clearPlansAndOperator() {
       print(requestData);
 
       // Fix: Pass the URL directly as a String instead of parsing it to a Uri
+
       final response = await _apiClient.dio.post(
         "https://mysvn.in/Dashboard/API/RechargeAPI.aspx?reqtype=fundwithdrawal",
-        data: requestData, // Pass the Map directly
+        data: requestData,
+
+        // Pass the Map directly
       );
 
       print("Raw API Response: ${response.data}");

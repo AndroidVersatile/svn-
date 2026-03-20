@@ -408,7 +408,7 @@ class _RechargeSuccessScreenState extends State<RechargeSuccessScreen> {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 25),
                       decoration: BoxDecoration(
-                        color: primaryColor.withOpacity(0.1),
+                        color: Colors.white,
                         borderRadius: const BorderRadius.only(
                           topLeft: Radius.circular(20),
                           topRight: Radius.circular(20),
@@ -416,11 +416,21 @@ class _RechargeSuccessScreenState extends State<RechargeSuccessScreen> {
                       ),
                       child: Column(
                         children: [
-                          const Icon(
+                         Container(
+                          height: 120,
+                          decoration: BoxDecoration(
+                            image: DecorationImage(image: AssetImage("assets/logoo.png"),fit: BoxFit.contain)
+                            
+                          ),
+                          child: Column(
+                            children: [
+                               const Icon(
                             Icons.check_circle,
                             color: primaryColor,
                             size: 60,
                           ),
+                       
+
                           const SizedBox(height: 15),
                           Text(
                             widget.rechargeData.operator,
@@ -433,6 +443,9 @@ class _RechargeSuccessScreenState extends State<RechargeSuccessScreen> {
                         ],
                       ),
                     ),
+                            ],
+                          ),
+                         ),
                     // Main content
                     Padding(
                       padding: const EdgeInsets.all(24),

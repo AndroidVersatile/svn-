@@ -549,7 +549,7 @@ class _FundTransferScreenState extends State<FundTransferScreen> {
                       _buildTextField(
                         controller: _remarkController,
                         label: 'Remark',
-                        hint: 'Add a remark (optional)',
+                        hint: 'Add a remark',
                         icon: Icons.notes,
                       ),
                       const SizedBox(height: 32),

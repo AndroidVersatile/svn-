@@ -170,23 +170,43 @@ GoRouter buildRouter(BuildContext context, String initialRoute) {
           return RechargePlanScreenSecond();
         },
       ),
-      GoRoute(
-        path: AppPages.rechargePlanDetail,
-        name: AppPages.rechargePlanDetail,
-        builder: (context, state) {
-          // Extract the data from the 'extra' parameter
-          final extra = state.extra as Map<String, dynamic>;
-          final plan = extra['plan'] as RechargePlan;
-          final mobileNumber = extra['mobileNumber'] as String;
-          final operatorDetails = extra['operatorDetails'] as Map<String, dynamic>;
+      // GoRoute(
+      //   path: AppPages.rechargePlanDetail,
+      //   name: AppPages.rechargePlanDetail,
+      //   builder: (context, state) {
+      //     // Extract the data from the 'extra' parameter
+      //     final extra = state.extra as Map<String, dynamic>;
+      //     final plan = extra['plan'] as RechargePlan;
+      //     final mobileNumber = extra['mobileNumber'] as String;
+      //     final operatorDetails = extra['operatorDetails'] as Map<String, dynamic>;
 
-          return RechargeDetailScreen(
-            plan: plan,
-            mobileNumber: mobileNumber,
-            operatorDetails: operatorDetails,
-          );
-        },
-      ),
+      //     return RechargeDetailScreen(
+      //       plan: plan,
+      //       mobileNumber: mobileNumber,
+      //       operatorDetails: operatorDetails,
+      //     );
+      //   },
+      // ),
+
+GoRoute(
+  path: AppPages.rechargePlanDetail,
+  name: AppPages.rechargePlanDetail,
+  builder: (context, state) {
+    final extra = state.extra as Map<String, dynamic>;
+    final plan = extra['plan'] as RechargePlan;
+    final mobileNumber = extra['mobileNumber'] as String;
+    final operatorDetails = extra['operatorDetails'] as Map<String, dynamic>;
+    final operatorCode = extra['operatorCode'] as String? ?? ''; // ✅ Add this
+
+    return RechargeDetailScreen(
+      plan: plan,
+      mobileNumber: mobileNumber,
+      operatorDetails: operatorDetails,
+      operatorCode: operatorCode, // ✅ Pass karo
+    );
+  },
+),
+
       GoRoute(
         path: AppPages.dthRecharge,
         name: AppPages.dthRecharge,
@@ -343,19 +363,20 @@ GoRouter buildRouter(BuildContext context, String initialRoute) {
           return MpinVerificationScreenFundTransfer(transferData: data);
         },
       ),
-      GoRoute(
-        path: AppPages.mpinVerificationDth, // Add the new route
-        name: AppPages.mpinVerificationDth,
+      // GoRoute(
+      //   path: AppPages.mpinVerificationDth, // Add the new route
+      //   name: AppPages.mpinVerificationDth,
 
-        builder: (context, state) {
-          final data = state.extra as Map<String, dynamic>;
-          return MpinVerificationScreenDth(
-            number: data['number'],
-            amount: data['amount'],
-            operatorCode: data['operatorCode'],
-          );
-        },
-      ),
+      //   builder: (context, state) {
+      //     final data = state.extra as Map<String, dynamic>;
+      //     return 
+      //     MpinVerificationScreenDth(
+      //       number: data['number'],
+      //       amount: data['amount'],
+      //       operatorCode: data['operatorCode'],
+      //     );
+      //   },
+      // ),
       GoRoute(
         path: AppPages.fundTransfer,
         name: AppPages.fundTransfer,

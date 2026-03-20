@@ -534,7 +534,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
                 TextField(
                   controller: _remarkController,
                   decoration: InputDecoration(
-                    labelText: 'Remark (Optional)',
+                    labelText: 'Remark ',
                     hintText: 'e.g., for groceries',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),

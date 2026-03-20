@@ -474,223 +474,195 @@ Future<void> _handleLogin() async {
     double widthScale(double value) => value * width / 375;
 
     return Scaffold(
+      backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
-      body: Stack(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Positioned.fill(
-            child: Image.asset(
-              'assets/loginn.png',
-              fit: BoxFit.cover,
-              // height: height,
-              // width: width,
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: heightScale(220)),
-              Padding(
-                padding: EdgeInsets.only(left: widthScale(30)),
-                child: Text(
-                  "Welcome\nBack",
-                  style: TextStyle(
-                    fontSize: fontScale(34),
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white.withOpacity(0.0),
-                    letterSpacing: 0.1,
-                  ),
-                ),
-              ),
-              SizedBox(height: heightScale(20)),
-              Expanded(
-                child: Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(widthScale(30)),
-                      topRight: Radius.circular(widthScale(30)),
+          SizedBox(height: 20,),
+             Container(
+              height: 300,width: double.infinity,
+            //  decoration: BoxDecoration(
+            //   image: DecorationImage(image: AssetImage("assets/logoo.png"),
+            //   fit: BoxFit.cover
+            //   ),
+            //  ),
+             child: Image.asset("assets/logoo.png",fit: BoxFit.contain,height: 200,),
+             ),
+          Padding(
+            padding: EdgeInsets.all(widthScale(30)),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: heightScale(5)),
+                  Text(
+                    "Login",
+                    style: TextStyle(
+                      color: Color(0xFFD81B5B),
+                      fontSize: fontScale(20),
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                  child: SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.all(widthScale(30)),
-                      child: Form(
-                        key: _formKey,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(height: heightScale(5)),
-                            Text(
-                              "Login",
-                              style: TextStyle(
-                                color: Color(0xFFD81B5B),
-                                fontSize: fontScale(20),
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            SizedBox(height: heightScale(10)),
-                            TextFormField(
-                              controller: _userIdController,
-                              decoration: InputDecoration(
-                                focusedBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(color: Colors.grey),
-                                ),
-                                enabledBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(color: Colors.grey),
-                                ),
-                                labelStyle: TextStyle(
-                                  color: Colors.grey,
-                                  fontSize: fontScale(15),
-                                ),
-                                labelText: "User ID",
-                              ),
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return "Please enter User ID";
-                                }
-                                return null;
-                              },
-                            ),
-                            SizedBox(height: heightScale(10)),
-                            TextFormField(
-                              controller: _passwordController,
-                              obscureText: _obscurePassword,
-                              decoration: InputDecoration(
-                                labelText: "Password",
-                                labelStyle: TextStyle(
-                                  color: Colors.grey,
-                                  fontSize: fontScale(15),
-                                ),
-                                focusedBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(color: Colors.grey),
-                                ),
-                                enabledBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(color: Colors.grey),
-                                ),
-                                suffixIcon: IconButton(
-                                  icon: Icon(
-                                    _obscurePassword
-                                        ? Icons.visibility_off
-                                        : Icons.visibility,
-                                    color: Color(0xFFD81B5B),
-                                  ),
-                                  onPressed: () {
-                                    setState(() {
-                                      _obscurePassword = !_obscurePassword;
-                                    });
-                                  },
-                                ),
-                              ),
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return "Please enter Password";
-                                }
-                                return null;
-                              },
-                            ),
-                            SizedBox(height: heightScale(30)),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                TextButton(
-                                  onPressed: () {
-                                    Navigator.pop(context);
-                                  },
-                                  child: Text(
-                                    "Back",
-                                    style: TextStyle(
-                                      color: Color(0xFF018CCF),
-                                      fontSize: fontScale(17),
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 1.2,
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: heightScale(50),
-                                  width: 130,
-                                  child: ElevatedButton(
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: Color(0xFFD81B5B),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(
-                                          widthScale(25),
-                                        ),
-                                      ),
-                                    ),
-                                    onPressed: _handleLogin,
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Center(
-                                          child: Text(
-                                            "Sign In",
-                                            style: TextStyle(
-                                              fontSize: fontScale(18),
-                                              fontWeight: FontWeight.bold,
-                                              letterSpacing: 1.2,
-                                              color: Colors.white,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                        SizedBox(width: widthScale(5)),
-                                        Image.asset(
-                                          "assets/send.png",
-                                          height: heightScale(19),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: heightScale(30)),
-                            Divider(thickness: 1.2, color: Colors.grey),
-                            SizedBox(height: heightScale(10)),
-                            Center(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  TextButton(
-                                    onPressed: () {},
-                                    child: Text(
-                                      "Did you forgot your Password?",
-                                      style: TextStyle(
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: fontScale(16),
-                                        letterSpacing: 0,
-                                      ),
-                                    ),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () {},
-                                    child: Text(
-                                      "Tap here for reset",
-                                      style: TextStyle(
-                                        color: Color(0xFF018BD3),
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: fontScale(16),
-                                        letterSpacing: 0,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                  SizedBox(height: heightScale(10)),
+                  TextFormField(
+                    controller: _userIdController,
+                    decoration: InputDecoration(
+                      focusedBorder: UnderlineInputBorder(
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      enabledBorder: UnderlineInputBorder(
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      labelStyle: TextStyle(
+                        color: Colors.grey,
+                        fontSize: fontScale(15),
+                      ),
+                      labelText: "User ID",
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Please enter User ID";
+                      }
+                      return null;
+                    },
+                  ),
+                  SizedBox(height: heightScale(10)),
+                  TextFormField(
+                    controller: _passwordController,
+                    obscureText: _obscurePassword,
+                    decoration: InputDecoration(
+                      labelText: "Password",
+                      labelStyle: TextStyle(
+                        color: Colors.grey,
+                        fontSize: fontScale(15),
+                      ),
+                      focusedBorder: UnderlineInputBorder(
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      enabledBorder: UnderlineInputBorder(
+                        borderSide: BorderSide(color: Colors.grey),
+                      ),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _obscurePassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                          color: Color(0xFFD81B5B),
                         ),
+                        onPressed: () {
+                          setState(() {
+                            _obscurePassword = !_obscurePassword;
+                          });
+                        },
                       ),
                     ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Please enter Password";
+                      }
+                      return null;
+                    },
                   ),
-                ),
+                  SizedBox(height: heightScale(30)),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        child: Text(
+                          "Back",
+                          style: TextStyle(
+                            color: Color(0xFF018CCF),
+                            fontSize: fontScale(17),
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.2,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: heightScale(50),
+                        width: 130,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Color(0xFFD81B5B),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                widthScale(25),
+                              ),
+                            ),
+                          ),
+                          onPressed: _handleLogin,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Center(
+                                child: Text(
+                                  "Sign In",
+                                  style: TextStyle(
+                                    fontSize: fontScale(18),
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 1.2,
+                                    color: Colors.white,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                              SizedBox(width: widthScale(5)),
+                              Image.asset(
+                                "assets/send.png",
+                                height: heightScale(19),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: heightScale(30)),
+                  Divider(thickness: 1.2, color: Colors.grey),
+                  SizedBox(height: heightScale(10)),
+                  Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        TextButton(
+                          onPressed: () {},
+                          child: Text(
+                            "Did you forgot your Password?",
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: fontScale(16),
+                              letterSpacing: 0,
+                            ),
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () {},
+                          child: Text(
+                            "Tap here for reset",
+                            style: TextStyle(
+                              color: Color(0xFF018BD3),
+                              fontWeight: FontWeight.w700,
+                              fontSize: fontScale(16),
+                              letterSpacing: 0,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ],
       ),
+      
     );
   }
 }

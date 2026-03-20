@@ -37,6 +37,9 @@ class _EVisitingCardState extends State<EVisitingCard> {
     final name = await cache.getMemberName() ?? "";
     final mobile = await cache.getMobileNo() ?? "";
     final state = await cache.getStateName() ?? "";
+    print("DEBUG NAME: $name");
+    print("DEBUG MOBILE: $mobile");
+    print("DEBUG STATE: $state");
 
     setState(() {
       memberName = name;

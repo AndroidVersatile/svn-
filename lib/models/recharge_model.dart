@@ -67,34 +67,41 @@ class CashBackShowModel {
 //     );
 //   }
 // }
+
+
 class RechargePlan {
   final String type;
   final String rs;
-  final String desc;
   final String validity;
-  final String data;
+  final String desc;
+  final String? data;
   final String? lastUpdate;
 
   RechargePlan({
     required this.type,
     required this.rs,
-    required this.desc,
     required this.validity,
-    required this.data,
+    required this.desc,
+    this.data,
     this.lastUpdate,
   });
 
   factory RechargePlan.fromJson(Map<String, dynamic> json, String type) {
     return RechargePlan(
-      type: type,                                      
-      rs: json['rs']?.toString() ?? '0',               
-      desc: json['desc']?.toString() ?? 'No description',
+      type: type,
+      // ✅ New API uses 'amount', old used 'rs'
+      rs: json['amount']?.toString() ?? json['rs']?.toString() ?? '0',
+      // ✅ New API uses 'validity', same key — safe
       validity: json['validity']?.toString() ?? 'N/A',
-      data: json['data']?.toString() ?? 'N/A',
-      lastUpdate: json['last_update']?.toString(),
+      // ✅ New API uses 'description', old used 'desc'
+      desc: json['description']?.toString() ?? json['desc']?.toString() ?? '',
+      data: json['data']?.toString(),
+      lastUpdate: json['lastUpdate']?.toString() ?? json['last_update']?.toString(),
     );
   }
 }
+
+
 class DepositDetailModel {
   int formNo;
   String idNo;

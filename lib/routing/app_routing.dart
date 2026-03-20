@@ -61,7 +61,7 @@ class _AppRoutingState extends State<AppRouting> {
         return MultiProviderInitialise(
           child: MaterialApp.router(
             scaffoldMessengerKey: rootScaffoldMessengerKey,
-            title: 'Ok Life Care',
+            title: 'SVN ENTERPRISES',
             themeMode: ThemeMode.light,
             debugShowCheckedModeBanner: false,
             routeInformationProvider: router?.routeInformationProvider,

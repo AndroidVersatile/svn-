@@ -6,15 +6,17 @@ import '../../providers/loginProvider.dart';
 import '../../routing/app_pages.dart';
 
 class RechargeDetailScreen extends StatefulWidget {
-  final RechargePlan plan;
+ final RechargePlan plan;
   final String mobileNumber;
-  final Map<String, dynamic>? operatorDetails;
+  final Map<String, dynamic> operatorDetails;
+  final String operatorCode; // ✅ Add karo
 
   const RechargeDetailScreen({
-    super.key,
     required this.plan,
     required this.mobileNumber,
-    this.operatorDetails,
+    required this.operatorDetails,
+    required this.operatorCode, // ✅ Add karo
+    super.key,
   });
 
   @override
@@ -312,11 +314,8 @@ class _RechargeDetailScreenState extends State<RechargeDetailScreen> {
     final provider = Provider.of<ProviderScreen>(context);
     final String operatorName = widget.operatorDetails?['operatorName'] ?? 'N/A';
     final String circle = widget.operatorDetails?['stateName'] ?? 'N/A';
-    final String operatorCode =
-        (widget.operatorDetails?['operatorCode'] ??
-            widget.operatorDetails?['operatorId'])
-            ?.toString() ??
-            'N/A';
+      final String operatorCode = widget.operatorCode;
+
 
     return Scaffold(
       resizeToAvoidBottomInset: true,

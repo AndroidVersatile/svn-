@@ -127,7 +127,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       );
                     }
                   } else if (value == 'change_password') {
-                    context.pushNamed(AppPages.changePassword); // Change Password ka page
+                    context.pushNamed(
+                        AppPages.changePassword); // Change Password ka page
                   }
                 },
                 itemBuilder: (context) => [
@@ -209,25 +210,23 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         child: Column(
                           children: [
-                            // Wallet Balance Row
+                            // E-Wallet Balance Row
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 const Text(
                                   "E-Wallet Balance",
                                   style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 14,
-                                  ),
+                                      color: Colors.white70, fontSize: 14),
                                 ),
                                 GestureDetector(
-                                  onTap: () {
-                                    context.pushNamed(AppPages.walletscreen);
-                                  },
+                                  onTap: () =>
+                                      context.pushNamed(AppPages.walletscreen),
                                   child: Text(
                                     '₹${walletBalance?.balance.toStringAsFixed(2) ?? '0.00'}',
+                                    // ✅ balance field → E-Wallet
                                     style: const TextStyle(
-                                      color: Colors.white,
+                                      color: Colors.greenAccent,
                                       fontSize: 22,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -235,7 +234,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 12),
+
+                            const Divider(color: Colors.white24, height: 20),
 
                             // S-Wallet Balance Row
                             Row(
@@ -244,18 +244,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                 const Text(
                                   "S-Wallet Balance",
                                   style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 14,
-                                  ),
+                                      color: Colors.white70, fontSize: 14),
                                 ),
                                 GestureDetector(
-                                  onTap: () {
-                                    context.pushNamed(AppPages.walletscreen);
-                                  },
+                                  onTap: () =>
+                                      context.pushNamed(AppPages.swalletscreen),
                                   child: Text(
                                     '₹${walletBalance?.swallet.toStringAsFixed(2) ?? '0.00'}',
+                                    // ✅ swallet field → S-Wallet
                                     style: const TextStyle(
-                                      color: Colors.white,
+                                      color: Colors.amberAccent,
                                       fontSize: 22,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -310,20 +308,20 @@ class _HomeScreenState extends State<HomeScreen> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                                GestureDetector(
-                                  onTap: () {
-                                    // Navigate to the full list of services
-                                  },
-                                  child: const Text(
-                                    'View All',
-                                    style: TextStyle(
-                                      color: Color(
-                                          0xFF6A40F0), // A more modern purple color
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
+                                // GestureDetector(
+                                //   onTap: () {
+                                //     // Navigate to the full list of services
+                                //   },
+                                //   child: const Text(
+                                //     'View All',
+                                //     style: TextStyle(
+                                //       color: Color(
+                                //           0xFF6A40F0), // A more modern purple color
+                                //       fontSize: 13,
+                                //       fontWeight: FontWeight.w600,
+                                //     ),
+                                //   ),
+                                // ),
                               ],
                             ),
                             const SizedBox(height: 15),
@@ -340,7 +338,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     onTap: () => context
                                         .pushNamed(AppPages.rechargePlan),
                                   ),
-                                  const SizedBox(width: 24),
+                                  const SizedBox(width: 20),
                                   _buildServiceIcon(
                                     icon: Icons.tv,
                                     label: 'DTH',
@@ -348,7 +346,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     onTap: () =>
                                         context.pushNamed(AppPages.dthRecharge),
                                   ),
-                                  const SizedBox(width: 24),
+                                  const SizedBox(width: 20),
                                   _buildServiceIcon(
                                     icon: Icons.lightbulb,
                                     label: 'Electricity',
@@ -356,7 +354,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     onTap: () => context
                                         .pushNamed(AppPages.electricityScreen),
                                   ),
-                                  const SizedBox(width: 24),
+                                  const SizedBox(width: 20),
                                   _buildServiceIcon(
                                     icon: Icons.payment,
                                     label: 'BBPS',
@@ -364,7 +362,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     onTap: () =>
                                         context.pushNamed(AppPages.bbpsScreen),
                                   ),
-                                  const SizedBox(width: 24),
+                                  const SizedBox(width: 20),
                                   _buildServiceIcon(
                                     icon: Icons.health_and_safety,
                                     label: 'Insurance',
@@ -372,7 +370,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     onTap: () => context
                                         .pushNamed(AppPages.insuranseScreen),
                                   ),
-                                  const SizedBox(width: 24),
+                                  const SizedBox(width: 20),
                                   _buildServiceIcon(
                                     icon: Icons.money,
                                     label: 'Money Transfer',
@@ -396,7 +394,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     future: fetchBanners(),
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
-                        return const Center(child: CircularProgressIndicator());
+                       return const SizedBox.shrink(); // 👈 Yahan se CircularProgressIndicator hata diya
                       } else if (snapshot.hasError) {
                         return const Center(
                             child: Text("Error loading banners"));
@@ -458,7 +456,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    // Wallet History Card
+                    // // Wallet History Card
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8.0),

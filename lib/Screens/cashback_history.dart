@@ -145,7 +145,7 @@ class _CashbackHistoryState extends State<CashbackHistory> {
       } else {
         setState(() {
           _errorMessage =
-          'Failed to load transactions. Server status: ${response.statusCode}';
+              'Failed to load transactions. Server status: ${response.statusCode}';
         });
       }
     } catch (e) {
@@ -209,9 +209,12 @@ class _CashbackHistoryState extends State<CashbackHistory> {
               },
               headers: ['Date', 'Credit', 'Debit', 'Remark'],
               data: _filteredTransactions.map((transaction) {
-                final date = DateFormat('dd MMM yyyy, hh:mm a').format(transaction.tDate);
-                final credit = '₹${transaction.credit?.toStringAsFixed(2) ?? '0.00'}';
-                final debit = '₹${transaction.debit?.toStringAsFixed(2) ?? '0.00'}';
+                final date = DateFormat('dd MMM yyyy, hh:mm a')
+                    .format(transaction.tDate);
+                final credit =
+                    '₹${transaction.credit?.toStringAsFixed(2) ?? '0.00'}';
+                final debit =
+                    '₹${transaction.debit?.toStringAsFixed(2) ?? '0.00'}';
                 return [
                   date,
                   credit,
@@ -221,7 +224,8 @@ class _CashbackHistoryState extends State<CashbackHistory> {
               }).toList(),
               cellAlignment: pw.Alignment.centerLeft,
               headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold),
-              headerDecoration: const pw.BoxDecoration(color: PdfColors.grey300),
+              headerDecoration:
+                  const pw.BoxDecoration(color: PdfColors.grey300),
               cellStyle: const pw.TextStyle(fontSize: 10),
             ),
           ],
@@ -297,7 +301,8 @@ class _CashbackHistoryState extends State<CashbackHistory> {
                         hintText: "Search by remark",
                         hintStyle: const TextStyle(
                             color: Colors.grey, fontWeight: FontWeight.normal),
-                        prefixIcon: const Icon(Icons.search, color: Colors.grey),
+                        prefixIcon:
+                            const Icon(Icons.search, color: Colors.grey),
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 20, vertical: 14),
                         border: OutlineInputBorder(
@@ -345,18 +350,18 @@ class _CashbackHistoryState extends State<CashbackHistory> {
                         children: [
                           _isDownloading
                               ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Color(0xFF4A00E0),
-                            ),
-                          )
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Color(0xFF4A00E0),
+                                  ),
+                                )
                               : const Icon(
-                            Icons.file_download_outlined,
-                            color: Color(0xFF4A00E0),
-                            size: 18,
-                          ),
+                                  Icons.file_download_outlined,
+                                  color: Color(0xFF4A00E0),
+                                  size: 18,
+                                ),
                           const SizedBox(width: 6),
                           Text(
                             _isDownloading ? "Downloading..." : "Download",
@@ -376,77 +381,77 @@ class _CashbackHistoryState extends State<CashbackHistory> {
             Expanded(
               child: _isLoading && _transactions.isEmpty
                   ? const Center(
-                  child: CircularProgressIndicator(
-                      valueColor:
-                      AlwaysStoppedAnimation<Color>(Color(0xFF4A00E0))))
+                      child: CircularProgressIndicator(
+                          valueColor:
+                              AlwaysStoppedAnimation<Color>(Color(0xFF4A00E0))))
                   : _errorMessage.isNotEmpty
-                  ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.error_outline,
-                          color: Colors.red, size: 48),
-                      const SizedBox(height: 10),
-                      Text(
-                        _errorMessage,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            fontSize: 16, color: Colors.red),
-                      ),
-                      const SizedBox(height: 20),
-                      ElevatedButton.icon(
-                        onPressed: _fetchTransactionHistory,
-                        icon: const Icon(Icons.refresh,
-                            color: Colors.white),
-                        label: const Text('Retry',
-                            style: TextStyle(color: Colors.white)),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF4A00E0),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const Icon(Icons.error_outline,
+                                    color: Colors.red, size: 48),
+                                const SizedBox(height: 10),
+                                Text(
+                                  _errorMessage,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                      fontSize: 16, color: Colors.red),
+                                ),
+                                const SizedBox(height: 20),
+                                ElevatedButton.icon(
+                                  onPressed: _fetchTransactionHistory,
+                                  icon: const Icon(Icons.refresh,
+                                      color: Colors.white),
+                                  label: const Text('Retry',
+                                      style: TextStyle(color: Colors.white)),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color(0xFF4A00E0),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              )
-                  : _filteredTransactions.isEmpty
-                  ? Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      'assets/no_Data.png',
-                      height: 250,
-                    ),
-                    const SizedBox(height: 20),
-                    const Text(
-                      'No transactions found yet.',
-                      style: TextStyle(
-                          fontSize: 18, color: Colors.grey),
-                      textAlign: TextAlign.center,
-                    )
-                  ],
-                ),
-              )
-                  : ListView.separated(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 16, vertical: 8),
-                itemCount: _filteredTransactions.length,
-                itemBuilder: (context, index) {
-                  final transaction =
-                  _filteredTransactions[index];
-                  return _buildTransactionRow(transaction);
-                },
-                separatorBuilder: (context, index) =>
-                const Divider(
-                    color: Colors.grey,
-                    height: 1,
-                    thickness: 0.5),
-              ),
+                        )
+                      : _filteredTransactions.isEmpty
+                          ? Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                    'assets/no_Data.png',
+                                    height: 250,
+                                  ),
+                                  const SizedBox(height: 20),
+                                  const Text(
+                                    'No transactions found yet.',
+                                    style: TextStyle(
+                                        fontSize: 18, color: Colors.grey),
+                                    textAlign: TextAlign.center,
+                                  )
+                                ],
+                              ),
+                            )
+                          : ListView.separated(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 8),
+                              itemCount: _filteredTransactions.length,
+                              itemBuilder: (context, index) {
+                                final transaction =
+                                    _filteredTransactions[index];
+                                return _buildTransactionRow(transaction);
+                              },
+                              separatorBuilder: (context, index) =>
+                                  const Divider(
+                                      color: Colors.grey,
+                                      height: 1,
+                                      thickness: 0.5),
+                            ),
             ),
           ],
         ),
@@ -457,7 +462,8 @@ class _CashbackHistoryState extends State<CashbackHistory> {
   Widget _buildTransactionRow(WalletTransactionModel transaction) {
     final bool isCredit = (transaction.credit ?? 0) > 0;
     final String amountSymbol = isCredit ? '+' : '-';
-    final String formattedDate = DateFormat('dd MMM yyyy, hh:mm a').format(transaction.tDate);
+    final String formattedDate =
+        DateFormat('dd MMM yyyy, hh:mm a').format(transaction.tDate);
     final String amount = isCredit
         ? '₹${transaction.credit?.toStringAsFixed(2) ?? '0.00'}'
         : '₹${transaction.debit?.toStringAsFixed(2) ?? '0.00'}';
@@ -530,7 +536,8 @@ class _CashbackHistoryState extends State<CashbackHistory> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
           title: const Text(
             'Transaction Details',
             textAlign: TextAlign.center,
@@ -539,9 +546,16 @@ class _CashbackHistoryState extends State<CashbackHistory> {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                _buildDetailRow('Date:', DateFormat('dd MMM yyyy, hh:mm a').format(transaction.tDate)),
-                _buildDetailRow('Credit Amount:', '₹${transaction.credit?.toStringAsFixed(2) ?? '0.00'}', valueColor: Colors.green),
-                _buildDetailRow('Debit Amount:', '₹${transaction.debit?.toStringAsFixed(2) ?? '0.00'}', valueColor: Colors.red),
+                _buildDetailRow(
+                    'Date:',
+                    DateFormat('dd MMM yyyy, hh:mm a')
+                        .format(transaction.tDate)),
+                _buildDetailRow('Credit Amount:',
+                    '₹${transaction.credit?.toStringAsFixed(2) ?? '0.00'}',
+                    valueColor: Colors.green),
+                _buildDetailRow('Debit Amount:',
+                    '₹${transaction.debit?.toStringAsFixed(2) ?? '0.00'}',
+                    valueColor: Colors.red),
                 _buildDetailRow('Remark:', transaction.remark),
               ],
             ),
@@ -551,7 +565,8 @@ class _CashbackHistoryState extends State<CashbackHistory> {
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: const Text('Close', style: TextStyle(color: Color(0xFF4A00E0))),
+              child: const Text('Close',
+                  style: TextStyle(color: Color(0xFF4A00E0))),
             ),
           ],
         );
@@ -608,7 +623,8 @@ class WalletTransactionModel {
 
   factory WalletTransactionModel.fromJson(Map<String, dynamic> json) {
     RegExp regex = RegExp(r'\d+');
-    String timestampString = regex.firstMatch(json['TDate'] as String)?.group(0) ?? '';
+    String timestampString =
+        regex.firstMatch(json['TDate'] as String)?.group(0) ?? '';
     int timestamp = int.tryParse(timestampString) ?? 0;
 
     return WalletTransactionModel(

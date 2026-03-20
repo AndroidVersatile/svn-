@@ -42,6 +42,14 @@ class _RechargePlanScreenState extends State<RechargePlanScreen>
   @override
   void initState() {
     super.initState();
+
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    
+    final provider = context.read<ProviderScreen>();
+    if (provider.operatorModel.isEmpty) {
+      await provider.getRechargeOperator(); // ✅ Load your operator list
+    }
+  });
     _numberController
         .addListener(() => _onMobileNumberChanged(_numberController.text));
     _searchController.addListener(() {
@@ -126,6 +134,9 @@ class _RechargePlanScreenState extends State<RechargePlanScreen>
   //     _isLoading = false;
   //   });
   // }
+
+
+
   Future<void> _fetchPlans() async {
     final provider = context.read<ProviderScreen>();
     setState(() => _isLoading = true);
@@ -618,64 +629,106 @@ class _RechargePlanScreenState extends State<RechargePlanScreen>
               borderRadius: BorderRadius.circular(12.0),
             ),
             child: ElevatedButton(
-              onPressed: () async {
-                if (_mobileNumber.length == 10) {
-                  final result = await context.push(
-                    AppPages.rechargePlanDetail,
-                    extra: {
-                      'plan': plan,
-                      'mobileNumber': _mobileNumber,
-                      'operatorDetails': operatorDetails,
-                    },
-                  );
-                  if (result == true) {
-                    _resetState();
-                  }
-                } else {
-                  showDialog(
-                    context: context,
-                    builder: (BuildContext context) {
-                      return AlertDialog(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        title: const Text('Invalid Number'),
-                        content: const Text(
-                          'Please enter a valid 10-digit mobile number to proceed.',
-                        ),
-                        actions: <Widget>[
-                          TextButton(
-                            child: Text(
-                              'OK',
-                              style: TextStyle(color: _secondaryColor),
-                            ),
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                          ),
-                        ],
-                      );
-                    },
-                  );
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.transparent,
-                shadowColor: Colors.transparent,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.0),
-                ),
-                padding: const EdgeInsets.symmetric(vertical: 12),
-              ),
-              child: const Text(
-                'Recharge Now',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                ),
-              ),
+  onPressed: () async {
+    if (_mobileNumber.length == 10) {
+      final provider = context.read<ProviderScreen>();
+
+      // 🔍 DEBUG prints
+      print('=== DEBUG OPERATOR MATCHING ===');
+      print('ScrizaPay operatorName: ${operatorDetails?['operatorName']}');
+      print('operatorModel count: ${provider.operatorModel.length}');
+      provider.operatorModel.forEach((op) {
+        print('  → name: "${op.operatorName}" | code: "${op.operatorCode}"');
+      });
+      print('================================');
+
+      final scrizaName = (operatorDetails?['operatorName'] ?? '').toLowerCase().trim();
+      // "jio prepaid" → "jio" | "vi prepaid" → "vi" | "airtel prepaid" → "airtel"
+      final shortName = scrizaName.split(' ').first;
+
+      OperatorModel? matchedOperator;
+
+      // ✅ Step 1: Exact short name match
+      try {
+        matchedOperator = provider.operatorModel.firstWhere(
+          (op) {
+            final opName = op.operatorName.toLowerCase().trim();
+            // VI special case — VI ya Vodafone dono match karo
+            if (shortName == 'vi') {
+              return opName == 'vi' || opName.contains('vodafone') || opName.contains('vi');
+            }
+            return opName == shortName || opName.contains(shortName) || shortName.contains(opName);
+          },
+        );
+      } catch (_) {
+        matchedOperator = null;
+      }
+
+      // ✅ Step 2: Fallback — first operator
+      matchedOperator ??= provider.operatorModel.isNotEmpty
+          ? provider.operatorModel.first
+          : null;
+
+      print('✅ Matched operator: ${matchedOperator?.operatorName} | code: ${matchedOperator?.operatorCode}');
+
+      if (matchedOperator == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Operator not found. Please try again.')),
+        );
+        return;
+      }
+
+      final result = await context.push(
+        AppPages.rechargePlanDetail,
+        extra: {
+          'plan': plan,
+          'mobileNumber': _mobileNumber,
+          'operatorDetails': operatorDetails,
+          'operatorCode': matchedOperator.operatorCode?.toString() ?? '',
+        },
+      );
+
+      if (result == true) _resetState();
+    } else {
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15),
             ),
+            title: const Text('Invalid Number'),
+            content: const Text(
+              'Please enter a valid 10-digit mobile number to proceed.',
+            ),
+            actions: <Widget>[
+              TextButton(
+                child: Text('OK', style: TextStyle(color: _secondaryColor)),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ],
+          );
+        },
+      );
+    }
+  },
+  style: ElevatedButton.styleFrom(
+    backgroundColor: Colors.transparent,
+    shadowColor: Colors.transparent,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12.0),
+    ),
+    padding: const EdgeInsets.symmetric(vertical: 12),
+  ),
+  child: const Text(
+    'Recharge Now',
+    style: TextStyle(
+      color: Colors.white,
+      fontWeight: FontWeight.bold,
+      fontSize: 14,
+    ),
+  ),
+),
           ),
           const SizedBox(height: 20),
           const Divider(color: Colors.grey, height: 1),
@@ -1263,6 +1316,7 @@ class RechargePlanScreenSecond extends StatefulWidget {
 //   }
 // }
 
+
 class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
     with TickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   TabController? controller;
@@ -1280,23 +1334,66 @@ class _RechargePlanScreenSecondState extends State<RechargePlanScreenSecond>
   @override
   bool get wantKeepAlive => true;
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      var provider = context.read<ProviderScreen>();
-      await provider.getRechargeOperator();
-      await provider.getMobileCircle();
-      if (provider.operatorModel.isNotEmpty) {
+ @override
+void initState() {
+  super.initState();
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    var provider = context.read<ProviderScreen>();
+    await provider.getRechargeOperator();
+    await provider.getMobileCircle();
+
+    // ✅ Auto-select operator from already-fetched operatorDetails
+    if (provider.operatorModel.isNotEmpty) {
+      final detectedOperatorName =
+          (provider.operatorDetails?['operatorName'] ?? '').toLowerCase().trim();
+      final shortName = detectedOperatorName.split(' ').first;
+
+      if (detectedOperatorName.isNotEmpty) {
+        try {
+          operator = provider.operatorModel.firstWhere(
+            (op) {
+              final opName = op.operatorName.toLowerCase().trim();
+              if (shortName == 'vi') {
+                return opName == 'vi' ||
+                    opName.contains('vodafone') ||
+                    opName.contains('vi');
+              }
+              return opName == shortName ||
+                  opName.contains(shortName) ||
+                  shortName.contains(opName);
+            },
+          );
+        } catch (_) {
+          operator = provider.operatorModel.first; // fallback
+        }
+      } else {
         operator = provider.operatorModel.first;
       }
-      if (provider.circleList.isNotEmpty) {
+    }
+
+    // ✅ Auto-select circle from already-fetched operatorDetails
+    if (provider.circleList.isNotEmpty) {
+      final detectedCircle =
+          (provider.operatorDetails?['circle'] ?? '').toLowerCase().trim();
+
+      if (detectedCircle.isNotEmpty) {
+        try {
+          circle = provider.circleList.firstWhere(
+            (c) =>
+                c.stateName.toLowerCase().trim().contains(detectedCircle) ||
+                detectedCircle.contains(c.stateName.toLowerCase().trim()),
+          );
+        } catch (_) {
+          circle = provider.circleList.first; // fallback
+        }
+      } else {
         circle = provider.circleList.first;
       }
-      setState(() {});
-    });
-  }
+    }
 
+    setState(() {});
+  });
+}
   void _initializeTabController(int length) {
     controller = TabController(length: length, vsync: this);
   }

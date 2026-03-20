@@ -5,7 +5,9 @@ import 'package:uonly_app/routing/app_routing.dart';
 void main(){
   runApp(
     MultiProviderInitialise(
+      
       child: MyApp(),
+
     ),
   );
 }

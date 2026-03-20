@@ -268,14 +268,14 @@ class CircleModel {
   });
 
   factory CircleModel.fromJson(Map<String, dynamic> json) => CircleModel(
-    stateId: json["stateId"],
-    stateName: json["stateName"],
-  );
+        stateId: int.parse(json["StateId"].toString()),
+        stateName: json["StateName"] ?? "",
+      );
 
   Map<String, dynamic> toJson() => {
-    "stateId": stateId,
-    "stateName": stateName,
-  };
+        "StateId": stateId,
+        "StateName": stateName,
+      };
 }
 
 class DepositImageModel {
